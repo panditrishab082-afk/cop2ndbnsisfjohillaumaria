@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f294a" />
-  <title>DIXIT Police Portal Johila Umaria</title>
+  <title>DIXIT Police Portal - Johila Umaria</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
   <style>
     :root {
       --navy: #0f294a;
@@ -40,6 +42,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,.15);
       border-bottom: 3px solid var(--gold);
     }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .header-logo {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #fbbf24; background: #fff; flex-shrink: 0;
+    }
     .brand-title { font-size: 1.15rem; font-weight: 700; letter-spacing: .3px; }
     .brand-sub { font-size: .8rem; opacity: .9; }
     .container { max-width: 1140px; width: 100%; margin: 16px auto; padding: 0 12px 32px; }
@@ -59,13 +66,14 @@
       cursor: pointer; border: none; border-radius: 6px; padding: 9px 14px;
       font-weight: 600; font-size: .88rem; transition: .15s;
     }
+    button:disabled { opacity: .65; cursor: not-allowed; }
     .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-2); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-2); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-err { background: var(--err); color: #fff; }
     .btn-ghost { background: #e2e8f0; color: var(--text); }
-    .btn-ghost:hover { background: #cbd5e1; }
+    .btn-ghost:hover:not(:disabled) { background: #cbd5e1; }
     .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .tabs, .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .tab-btn, .sub-tab-btn { background: #e2e8f0; color: var(--text); font-size: .85rem; padding: 8px 12px; border: 1px solid #cbd5e1; }
@@ -77,6 +85,42 @@
       background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 8px;
       box-shadow: 0 6px 18px rgba(0,0,0,.22); font-size: .88rem;
     }
+
+    /* कैंप फ़ोटो स्लाइडर */
+    .slider-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15,41,74,.05);
+    }
+    .slider-box {
+      position: relative; width: 100%; max-height: 300px; overflow: hidden;
+      border-radius: 8px; background: #0f172a; cursor: pointer;
+    }
+    .slider-box img {
+      width: 100%; height: 280px; object-fit: cover; display: block;
+    }
+    .slider-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: .82rem; color: var(--muted);
+    }
+
+    /* फ़ोटो को बड़ा देखने का मॉडल */
+    .img-modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,.85); z-index: 10000;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .img-modal-inner {
+      position: relative; max-width: 90vw; max-height: 90vh;
+      background: #0f172a; padding: 10px; border-radius: 10px; border: 2px solid var(--gold);
+    }
+    .img-modal-inner img {
+      max-width: 100%; max-height: 78vh; display: block; border-radius: 6px;
+    }
+    .img-modal-close {
+      position: absolute; top: -12px; right: -12px;
+      width: 34px; height: 34px; border-radius: 50%; padding: 0;
+      background: var(--err); color: #fff; font-size: 1rem;
+    }
+
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; transition: .15s; }
     .stat-box:hover { border-color: var(--navy); }
@@ -241,9 +285,12 @@
 </head>
 <body>
   <header>
-    <div>
-      <div class="brand-title">DIXIT Police Portal Johila Umaria</div>
-      <div class="brand-sub">Employee Verification, iGOT Karmayogi &amp; Directory System</div>
+    <div class="brand-left">
+      <img src="logo.jpeg" alt="Portal Logo" class="header-logo" onerror="this.style.display='none';" />
+      <div>
+        <div class="brand-title">DIXIT Police Portal Johila Umaria</div>
+        <div class="brand-sub">Employee Verification, iGOT Karmayogi &amp; Directory System</div>
+      </div>
     </div>
     <div class="row-flex" id="headerActions">
       <span id="sessionBadge" class="hidden" style="font-size:.85rem; background:rgba(255,255,255,.15); padding:5px 10px; border-radius:6px;"></span>
@@ -252,6 +299,19 @@
   </header>
 
   <div class="container">
+    <div class="slider-card" id="campSliderCard">
+      <div class="slider-box" onclick="openSlideModal()">
+        <img id="campSlideImg" src="camp1.jpeg" alt="Camp Photo" onerror="handleSlideError(this)" />
+      </div>
+      <div class="slider-caption">
+        <span id="campSlideLabel">कैंप फ़ोटो 1 / 4 (बड़ा देखने के लिए फ़ोटो पर क्लिक करें)</span>
+        <div class="row-flex">
+          <button type="button" class="btn-ghost" style="padding:5px 10px; font-size:.78rem;" onclick="prevSlide()">← पिछली</button>
+          <button type="button" class="btn-ghost" style="padding:5px 10px; font-size:.78rem;" onclick="nextSlide()">अगली →</button>
+        </div>
+      </div>
+    </div>
+
     <div id="authSection">
       <div class="grid">
         <div class="card">
@@ -264,7 +324,7 @@
             <label>Password</label>
             <input type="password" id="loginPass" placeholder="अपना पासवर्ड डालें" />
           </div>
-          <button class="btn-primary" onclick="handleLogin()">Login करें</button>
+          <button class="btn-primary" id="loginSubmitBtn" onclick="handleLogin()">Login करें</button>
         </div>
 
         <div class="card">
@@ -274,7 +334,7 @@
           </p>
           <div class="row-flex">
             <input type="text" id="gateCodeInput" class="auto-upper" placeholder="Unique Code डालें" style="flex:1; min-width:160px;" oninput="forceUpper(this)" />
-            <button class="btn-accent" onclick="checkCodeGate()">कोड जांचें व फ़ॉर्म खोलें</button>
+            <button class="btn-accent" id="gateCheckBtn" onclick="checkCodeGate()">कोड जांचें व फ़ॉर्म खोलें</button>
           </div>
           <div id="gateStatusMsg" style="margin-top:8px; font-size:.84rem; font-weight:600;"></div>
         </div>
@@ -799,6 +859,13 @@
     </div>
   </div>
 
+  <div id="campImageModal" class="img-modal hidden" onclick="closeSlideModal()">
+    <div class="img-modal-inner" onclick="event.stopPropagation()">
+      <button type="button" class="img-modal-close" onclick="closeSlideModal()">×</button>
+      <img id="campModalImg" src="" alt="Full View" />
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
@@ -885,6 +952,77 @@
       } catch (e) {}
     })();
 
+    // ===== कैंप फ़ोटो स्लाइडर (5 सेकंड ऑटो-स्लाइड + क्लिक पर बड़ा व्यू) =====
+    const SLIDER_IMAGES = [
+      { src: "camp1.jpeg", title: "कैंप फ़ोटो 1 / 4" },
+      { src: "camp2.jpeg", title: "कैंप फ़ोटो 2 / 4" },
+      { src: "camp3.jpeg", title: "कैंप फ़ोटो 3 / 4" },
+      { src: "camp4.jpeg", title: "कैंप फ़ोटो 4 / 4" }
+    ];
+    let currentSlideIdx = 0;
+    let sliderTimer = null;
+
+    function updateSlideView() {
+      const item = SLIDER_IMAGES[currentSlideIdx] || SLIDER_IMAGES[0];
+      const imgEl = document.getElementById("campSlideImg");
+      const lblEl = document.getElementById("campSlideLabel");
+      if (imgEl && item) {
+        imgEl.style.display = "block";
+        imgEl.src = item.src;
+      }
+      if (lblEl && item) {
+        lblEl.textContent = item.title + " (बड़ा देखने के लिए फ़ोटो पर क्लिक करें)";
+      }
+    }
+
+    function handleSlideError(imgEl) {
+      // यदि .jpeg न मिले तो एक बार .jpg आज़माता है; वह भी न मिले तो स्लाइडर छिपा देता है
+      if (!imgEl.dataset.triedJpg && imgEl.src.endsWith(".jpeg")) {
+        imgEl.dataset.triedJpg = "1";
+        imgEl.src = imgEl.src.replace(/\.jpeg(\?.*)?$/, ".jpg");
+        return;
+      }
+      imgEl.style.display = "none";
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % SLIDER_IMAGES.length;
+      updateSlideView();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + SLIDER_IMAGES.length) % SLIDER_IMAGES.length;
+      updateSlideView();
+    }
+
+    function openSlideModal() {
+      const item = SLIDER_IMAGES[currentSlideIdx] || SLIDER_IMAGES[0];
+      const modalImg = document.getElementById("campModalImg");
+      if (modalImg && item) {
+        modalImg.src = item.src;
+        document.getElementById("campImageModal").classList.remove("hidden");
+      }
+    }
+
+    function closeSlideModal() {
+      document.getElementById("campImageModal").classList.add("hidden");
+    }
+
+    function startSlider() {
+      stopSlider();
+      updateSlideView();
+      sliderTimer = setInterval(nextSlide, 5000);
+    }
+
+    function stopSlider() {
+      if (sliderTimer) {
+        clearInterval(sliderTimer);
+        sliderTimer = null;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", startSlider);
+
     let CURRENT_USER = null;
     let RECEIVED_LETTERS = [];
     let MASTER_DATA = null;
@@ -963,6 +1101,7 @@
     function checkCodeGate() {
       const raw = document.getElementById('gateCodeInput').value.trim().toUpperCase();
       const msgEl = document.getElementById('gateStatusMsg');
+      const btn = document.getElementById('gateCheckBtn');
       if (!raw) {
         msgEl.style.color = 'var(--err)';
         msgEl.textContent = 'कृपया पहले Unique Code डालें।';
@@ -970,8 +1109,10 @@
       }
       msgEl.style.color = 'var(--muted)';
       msgEl.textContent = 'जांच की जा रही है...';
+      if (btn) btn.disabled = true;
 
       google.script.run.withSuccessHandler(res => {
+        if (btn) btn.disabled = false;
         if (res.ok) {
           msgEl.style.color = 'var(--ok)';
           msgEl.textContent = res.message;
@@ -985,6 +1126,7 @@
           document.getElementById('registrationFormCard').classList.add('hidden');
         }
       }).withFailureHandler(err => {
+        if (btn) btn.disabled = false;
         msgEl.style.color = 'var(--err)';
         msgEl.textContent = 'कनेक्शन त्रुटि: ' + (err && err.message ? err.message : err);
       }).checkUniqueCodeAvailability(raw);
@@ -1057,7 +1199,11 @@
     function handleLogin() {
       const code = document.getElementById('loginCode').value.trim().toUpperCase();
       const pass = document.getElementById('loginPass').value.trim();
+      const btn = document.getElementById('loginSubmitBtn');
+      if (btn) btn.disabled = true;
+
       google.script.run.withSuccessHandler(res => {
+        if (btn) btn.disabled = false;
         if (!res.ok) {
           showToast(res.message);
           return;
@@ -1067,6 +1213,7 @@
         SELECTED_ORDER_IDX = 0;
         onLoginSuccess();
       }).withFailureHandler(err => {
+        if (btn) btn.disabled = false;
         showToast('लॉगिन त्रुटि: ' + (err && err.message ? err.message : err));
       }).loginUser(code, pass);
     }
