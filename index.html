@@ -1,734 +1,1794 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIXIT Police Portal - Johila Umaria</title>
-
-  <!-- ऐप और ब्राउज़र का लोगो -->
-  <link rel="icon" type="image/jpeg" href="logo.jpeg">
-  <link rel="apple-touch-icon" href="logo.jpeg">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f294a" />
+  <title>DIXIT Police Portal Johila Umaria</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --navy: #0f294a;
+      --navy-2: #183d6b;
+      --accent: #b45309;
+      --gold: #d97706;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
     }
-
     body {
-      background-color: #f0f2f5;
-      color: #1f2937;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* हेडर (Header) */
-    .top-header {
-      background-color: #0b2545;
-      color: #ffffff;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #ffffff;
-    }
-
-    .header-title h1 {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .header-title p {
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-
-    .btn-logout {
-      display: none;
-      background-color: #ef4444;
-      color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* मुख्य हिस्सा (Main Content) */
-    .main-content {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 25px 15px;
-    }
-
-    /* लॉगिन और रजिस्ट्रेशन कार्ड */
-    #auth-section {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-      overflow: hidden;
-    }
-
-    .auth-header {
-      text-align: center;
-      padding: 25px 20px 15px;
-    }
-
-    .login-logo {
-      width: 95px;
-      height: 95px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #1d4e89;
-      margin-bottom: 10px;
-    }
-
-    .auth-header h2 {
-      font-size: 20px;
-      color: #0b2545;
-    }
-
-    .auth-header p {
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    /* टैब्स (लॉगिन / नया रजिस्ट्रेशन) */
-    .tab-buttons {
-      display: flex;
-      border-bottom: 2px solid #e5e7eb;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      background: #f9fafb;
-      font-size: 15px;
-      font-weight: 600;
-      color: #6b7280;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: #0b2545;
-      border-bottom: 3px solid #0b2545;
-    }
-
-    .form-body {
-      padding: 22px 25px 28px;
-    }
-
-    .info-note {
-      background-color: #eff6ff;
-      border-left: 4px solid #1d4e89;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: #1e3a8a;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    .input-group {
-      margin-bottom: 15px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input-group input:focus {
-      border-color: #1d4e89;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 12px;
-      background-color: #0b2545;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 5px;
-    }
-
-    .btn-primary:hover {
-      background-color: #1d4e89;
-    }
-
-    .btn-primary:disabled {
-      background-color: #64748b;
-      cursor: not-allowed;
-    }
-
-    .status-msg {
-      margin-top: 12px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 18px;
-      color: #1d4e89;
-      font-weight: 500;
-    }
-
-    /* डैशबोर्ड (अंदर का पेज) */
-    #dashboard-section {
-      display: none;
-      width: 100%;
-      max-width: 900px;
-    }
-
-    .slider-container {
-      position: relative;
-      width: 100%;
-      max-width: 900px;
-      height: auto;
-      overflow: hidden;
-      border-radius: 14px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-      background-color: #000;
-      margin-bottom: 20px;
-    }
-
-    .slides {
-      display: flex;
-      width: 400%;
-      height: auto;
-      transition: transform 0.6s ease-in-out;
-      align-items: center;
-    }
-
-    .slide {
-      width: 25%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #000;
-      cursor: pointer;
-    }
-
-    .slide img {
-      width: 100%;
-      height: auto;
-      max-height: 450px;
-      object-fit: contain;
       display: block;
     }
-
-    .slider-dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      z-index: 10;
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      border-bottom: 3px solid var(--gold);
     }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
+    .brand-title { font-size: 1.15rem; font-weight: 700; letter-spacing: .3px; }
+    .brand-sub { font-size: .8rem; opacity: .9; }
+    .container { max-width: 1140px; width: 100%; margin: 16px auto; padding: 0 12px 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15,41,74,.05);
     }
-
-    .dot.active {
+    .card h3 { margin: 0 0 12px; font-size: 1.02rem; color: var(--navy); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: .82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: .92rem; background: #fff;
+    }
+    .auto-upper { text-transform: uppercase; }
+    button {
+      cursor: pointer; border: none; border-radius: 6px; padding: 9px 14px;
+      font-weight: 600; font-size: .88rem; transition: .15s;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-err { background: var(--err); color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: var(--text); }
+    .btn-ghost:hover { background: #cbd5e1; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tabs, .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn, .sub-tab-btn { background: #e2e8f0; color: var(--text); font-size: .85rem; padding: 8px 12px; border: 1px solid #cbd5e1; }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sub-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 16px; right: 16px; max-width: 380px; z-index: 9999;
+      background: var(--navy); color: #fff; padding: 12px 16px; border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.22); font-size: .88rem;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; transition: .15s; }
+    .stat-box:hover { border-color: var(--navy); }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+    .counter-box { display: inline-flex; align-items: center; gap: 6px; }
+    .counter-box input { width: 76px; text-align: center; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    th { background: #f1f5f9; color: var(--navy); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .profile-photo {
+      width: 96px; height: 96px; object-fit: cover; border-radius: 8px;
+      border: 2px solid var(--navy); background: #f8fafc;
+      display: flex; align-items: center; justify-content: center;
+      color: #64748b; font-size: .78rem; text-align: center; flex-shrink: 0;
+    }
+    .wa-box { background: #ecfdf5; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .verify-pass-box {
+      background: #fffbeb;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .req-preview-box {
       background: #ffffff;
-      transform: scale(1.2);
-    }
-
-    .welcome-card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-      text-align: center;
-    }
-
-    .welcome-card h3 {
-      color: #0b2545;
-      margin-bottom: 6px;
-    }
-
-    .user-details-box {
-      margin-top: 14px;
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border: 1px solid var(--navy);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
       padding: 14px;
-      font-size: 13px;
-      line-height: 1.7;
-      display: none;
+      margin-top: 10px;
     }
 
-    /* फ़ोटो को बड़ा देखने का मॉडल */
-    #image-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    #image-modal img {
-      max-width: 100%;
-      max-height: 90vh;
+    .big-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      padding: 14px;
       border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .big-search-bar input {
+      flex: 1;
+      min-width: 220px;
+      font-size: 1rem;
+      padding: 11px 14px;
+      border: 1.5px solid var(--navy-2);
+    }
+    .big-search-bar button {
+      padding: 11px 22px;
+      font-size: .96rem;
     }
 
-    .close-modal {
-      position: absolute;
-      top: 18px;
-      right: 24px;
-      color: #ffffff;
-      font-size: 36px;
-      font-weight: bold;
-      cursor: pointer;
+    .classic-panel {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .classic-panel-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .classic-panel-title {
+      margin: 0; font-size: .98rem; font-weight: 700; color: var(--navy);
+      letter-spacing: .2px;
+    }
+    .order-list-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .order-list-btn:hover {
+      background: #fffbeb;
+      border-color: var(--accent);
+    }
+    .order-list-btn.active {
+      background: #eff6ff;
+      border-color: var(--navy);
+      border-left-color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15,41,74,.12);
+    }
+    .order-detail-box {
+      background: #ffffff;
+      border: 1px solid var(--navy);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: .86rem;
+      line-height: 1.6;
+    }
+    .doc-card {
+      background: #ffffff; border: 1px solid var(--border); border-left: 3px solid var(--navy-2);
+      border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: .85rem;
+    }
+    .badge-count {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .76rem;
     }
 
-    /* फ़ुटर (Footer) */
-    .portal-footer {
-      background-color: #0b2545;
+    .site-footer {
+      background: linear-gradient(135deg, #0b1f3a, var(--navy));
       color: #e2e8f0;
-      padding: 28px 20px 18px;
-      margin-top: auto;
+      margin-top: 24px;
+      border-top: 4px solid var(--accent);
     }
-
-    .footer-grid {
-      max-width: 1000px;
+    .footer-inner {
+      max-width: 1140px;
       margin: 0 auto;
+      padding: 24px 16px 14px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
-
-    .footer-box h4 {
-      color: #ffffff;
-      font-size: 16px;
-      margin-bottom: 10px;
-      border-bottom: 2px solid #1d4e89;
-      padding-bottom: 5px;
-      display: inline-block;
+    .footer-col h4 {
+      margin: 0 0 8px;
+      font-size: .95rem;
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      padding-bottom: 6px;
     }
-
-    .footer-box p {
-      font-size: 13px;
-      line-height: 1.6;
+    .footer-col p {
+      margin: 4px 0;
+      font-size: .83rem;
+      line-height: 1.5;
       color: #cbd5e1;
-      margin-bottom: 6px;
     }
-
+    .footer-col a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .footer-col a:hover { text-decoration: underline; }
     .footer-bottom {
       text-align: center;
-      border-top: 1px solid #1e3a8a;
-      margin-top: 20px;
-      padding-top: 12px;
-      font-size: 12px;
+      padding: 10px 16px;
+      font-size: .78rem;
+      background: rgba(0,0,0,.22);
       color: #94a3b8;
     }
   </style>
 </head>
 <body>
-
-  <!-- हेडर -->
-  <header class="top-header">
-    <div class="header-brand">
-      <img src="logo.jpeg" alt="SISF Logo" class="header-logo">
-      <div class="header-title">
-        <h1>DIXIT Police Portal</h1>
-        <p>जोहिला, उमरिया (म.प्र.)</p>
-      </div>
+  <header>
+    <div>
+      <div class="brand-title">DIXIT Police Portal Johila Umaria</div>
+      <div class="brand-sub">Employee Verification, iGOT Karmayogi &amp; Directory System</div>
     </div>
-    <button id="logout-btn" class="btn-logout" onclick="handleLogout()">लॉगआउट</button>
+    <div class="row-flex" id="headerActions">
+      <span id="sessionBadge" class="hidden" style="font-size:.85rem; background:rgba(255,255,255,.15); padding:5px 10px; border-radius:6px;"></span>
+      <button class="btn-ghost hidden" id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
   </header>
 
-  <!-- मुख्य कंटेंट -->
-  <main class="main-content">
+  <div class="container">
+    <div id="authSection">
+      <div class="grid">
+        <div class="card">
+          <h3>लॉगिन (Login)</h3>
+          <div style="margin-bottom:10px;">
+            <label>Unique Code / ID</label>
+            <input type="text" id="loginCode" class="auto-upper" placeholder="जैसे: MASTER01 या EMP001" oninput="forceUpper(this)" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label>Password</label>
+            <input type="password" id="loginPass" placeholder="अपना पासवर्ड डालें" />
+          </div>
+          <button class="btn-primary" onclick="handleLogin()">Login करें</button>
+        </div>
 
-    <!-- 1. लॉगिन और नया रजिस्ट्रेशन सेक्शन -->
-    <div id="auth-section">
-      <div class="auth-header">
-        <img src="logo.jpeg" alt="Portal Logo" class="login-logo">
-        <h2>कर्मचारी पोर्टल</h2>
-        <p>DIXIT Police Portal Johila Umaria</p>
+        <div class="card">
+          <h3>नया रजिस्ट्रेशन (New Registration Gate)</h3>
+          <p style="font-size:.84rem; color:var(--muted); margin-top:0;">
+            पहले अपना <b>Unique Code</b> डालें। नया कोड उपलब्ध होने पर ही रजिस्ट्रेशन फ़ॉर्म खुलेगा। जानकारी सत्यापित और वेरिफ़ाई होने के बाद आपको आपकी लॉगिन आईडी और पासवर्ड <b>WhatsApp</b> पर मिलेगा।
+          </p>
+          <div class="row-flex">
+            <input type="text" id="gateCodeInput" class="auto-upper" placeholder="Unique Code डालें" style="flex:1; min-width:160px;" oninput="forceUpper(this)" />
+            <button class="btn-accent" onclick="checkCodeGate()">कोड जांचें व फ़ॉर्म खोलें</button>
+          </div>
+          <div id="gateStatusMsg" style="margin-top:8px; font-size:.84rem; font-weight:600;"></div>
+        </div>
       </div>
 
-      <div class="tab-buttons">
-        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">लॉगिन (Login)</button>
-        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">नया रजिस्ट्रेशन</button>
-      </div>
-
-      <!-- लॉगिन फ़ॉर्म -->
-      <div class="form-body" id="login-form">
-        <div class="input-group">
-          <label for="loginId">Unique Code / Employee ID</label>
-          <input type="text" id="loginId" placeholder="अपना यूनिक कोड डालें">
+      <div class="card hidden" id="registrationFormCard">
+        <h3>नया कर्मचारी रजिस्ट्रेशन फ़ॉर्म — Code: <span id="regLockedCodeDisplay"></span></h3>
+        <p style="font-size:.82rem; color:var(--accent); margin-top:0;">
+          नोट: अभी पासवर्ड सेट करने की आवश्यकता नहीं है। आपकी जानकारी सत्यापित और वेरिफ़ाई होने के बाद अधिकारी द्वारा पासवर्ड सेट कर आपको WhatsApp पर भेजा जाएगा।
+        </p>
+        <div class="grid">
+          <div>
+            <label>Unique Code *</label>
+            <input type="text" id="regCode" class="auto-upper" readonly />
+          </div>
+          <div>
+            <label>कर्मचारी का नाम (Employee Name) *</label>
+            <input type="text" id="regName" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Rank</label>
+            <select id="regRank" onchange="toggleOther('regRank','regRankOther')">
+              <option value="">-- चुनें --</option>
+              <option>Inspector</option>
+              <option>Sub Inspector</option>
+              <option>Assistant Sub Inspector</option>
+              <option>Head Constable</option>
+              <option>Constable</option>
+              <option>Constable Tradesman</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="regRankOther" class="hidden auto-upper" placeholder="अन्य Rank लिखें" style="margin-top:6px;" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Batch / Badge Number</label>
+            <input type="text" id="regBatch" />
+          </div>
+          <div>
+            <label>Unit</label>
+            <input type="text" id="regUnit" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Posting</label>
+            <select id="regPosting" onchange="toggleOther('regPosting','regPostingOther')">
+              <option value="">-- चुनें --</option>
+              <option>Bhopal</option>
+              <option>Johilla</option>
+              <option>Umaria</option>
+              <option>Birshinghpur</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="regPostingOther" class="hidden auto-upper" placeholder="अन्य Posting लिखें" style="margin-top:6px;" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Grade Pay</label>
+            <select id="regGradePay">
+              <option value="">-- चुनें --</option>
+              <option>1900</option>
+              <option>2100</option>
+              <option>2400</option>
+              <option>2800</option>
+              <option>3200</option>
+              <option>3600</option>
+              <option>4200</option>
+            </select>
+          </div>
+          <div>
+            <label>Father's Name</label>
+            <input type="text" id="regFather" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Mother's Name</label>
+            <input type="text" id="regMother" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Blood Group</label>
+            <select id="regBlood">
+              <option value="">-- चुनें --</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div>
+            <label>Relative Relation</label>
+            <select id="regRelType" onchange="toggleOther('regRelType','regRelOther')">
+              <option value="">-- चुनें --</option>
+              <option>Spouse</option><option>Son</option><option>Daughter</option>
+              <option>Father</option><option>Mother</option><option value="Other">Other</option>
+            </select>
+            <input type="text" id="regRelOther" class="hidden auto-upper" placeholder="अन्य संबंध लिखें" style="margin-top:6px;" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Relative Name</label>
+            <input type="text" id="regRelName" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Date of Birth (DD-MM-YYYY)</label>
+            <input type="date" id="regDob" />
+          </div>
+          <div>
+            <label>Date of Joining (DD-MM-YYYY)</label>
+            <input type="date" id="regDoj" />
+          </div>
+          <div>
+            <label>Date of Deployment (DD-MM-YYYY)</label>
+            <input type="date" id="regDeploy" />
+          </div>
+          <div>
+            <label>Date of Camp (DD-MM-YYYY)</label>
+            <input type="date" id="regCamp" />
+          </div>
+          <div>
+            <label>Mobile Number</label>
+            <input type="text" id="regMobile" placeholder="10 अंकों का मोबाइल नंबर" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" id="regEmail" />
+          </div>
+          <div>
+            <label>Current Address</label>
+            <input type="text" id="regCurAddr" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Permanent Address</label>
+            <input type="text" id="regPermAddr" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Aadhaar Number</label>
+            <input type="text" id="regAadhaar" />
+          </div>
+          <div>
+            <label>PAN Number</label>
+            <input type="text" id="regPan" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Bank Account Number</label>
+            <input type="text" id="regBank" />
+          </div>
+          <div>
+            <label>IFSC Code</label>
+            <input type="text" id="regIfsc" class="auto-upper" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>Photo Upload</label>
+            <input type="file" id="regPhoto" accept="image/*" />
+          </div>
+          <div>
+            <label>क्या आप iGOT कर्मयोगी पोर्टल पर पंजीकृत हैं? *</label>
+            <select id="regIgotStatus" onchange="toggleRegIgotReason()">
+              <option value="No">No (नहीं)</option>
+              <option value="Yes">Yes (हाँ)</option>
+            </select>
+          </div>
+          <div id="regIgotReasonWrap">
+            <label>अपंजीकृत होने का कारण / रिमार्क</label>
+            <input type="text" id="regIgotReason" placeholder="जैसे: iGOT ID नहीं बनी / लॉगिन समस्या" />
+          </div>
         </div>
-        <div class="input-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="अपना पासवर्ड डालें">
+        <div style="margin-top:14px;" class="row-flex">
+          <button class="btn-ok" onclick="submitRegistration()">रजिस्ट्रेशन सबमिट करें</button>
+          <button class="btn-ghost" onclick="cancelRegistration()">रद्द करें</button>
         </div>
-        <button class="btn-primary" id="login-btn" onclick="handleLogin()">लॉगिन करें</button>
-        <div class="status-msg" id="login-status"></div>
-      </div>
-
-      <!-- नया रजिस्ट्रेशन फ़ॉर्म -->
-      <div class="form-body" id="register-form" style="display: none;">
-        <div class="info-note">
-          पहले अपना यूनिक कोड डालें। नया कोड उपलब्ध होने पर ही रजिस्ट्रेशन फॉर्म खुलेगा। जानकारी सत्यापित और वेरीफाई होने के बाद आपको लॉगिन आईडी और पासवर्ड व्हाट्सएप पर मिलेगा।
-        </div>
-        <div class="input-group">
-          <label for="uniqueCode">यूनिक कोड डालें</label>
-          <input type="text" id="uniqueCode" placeholder="यहाँ अपना यूनिक कोड लिखें">
-        </div>
-        <button class="btn-primary" id="code-btn" onclick="checkUniqueCode()">कोड जांचें व फॉर्म खोलें</button>
-        <div class="status-msg" id="code-status"></div>
       </div>
     </div>
 
-    <!-- 2. अंदर का डैशबोर्ड (लॉगिन के बाद) -->
-    <div id="dashboard-section">
-      <!-- 5 सेकंड में अपने आप बदलने वाली कैंप फ़ोटोज़ -->
-      <div class="slider-container">
-        <div class="slides" id="slides">
-          <div class="slide" onclick="openModal('camp1.jpeg')"><img src="camp1.jpeg" alt="Camp Photo 1"></div>
-          <div class="slide" onclick="openModal('camp2.jpeg')"><img src="camp2.jpeg" alt="Camp Photo 2"></div>
-          <div class="slide" onclick="openModal('camp3.jpeg')"><img src="camp3.jpeg" alt="Camp Photo 3"></div>
-          <div class="slide" onclick="openModal('camp4.jpeg')"><img src="camp4.jpeg" alt="Camp Photo 4"></div>
-        </div>
-        <div class="slider-dots">
-          <span class="dot active" onclick="goToSlide(0)"></span>
-          <span class="dot" onclick="goToSlide(1)"></span>
-          <span class="dot" onclick="goToSlide(2)"></span>
-          <span class="dot" onclick="goToSlide(3)"></span>
+    <div id="portalSection" class="hidden">
+      <div class="tabs" id="portalTabs"></div>
+
+      <div class="card hidden" id="tabProfile">
+        <h3>मेरी प्रोफ़ाइल (Employee Profile)</h3>
+        <div id="profileViewContent"></div>
+
+        <div class="classic-panel" id="employeeIncomingOrdersSection">
+          <div class="classic-panel-header">
+            <h4 class="classic-panel-title">आए हुए आदेश व आधिकारिक पत्र (Incoming Orders)</h4>
+            <button type="button" class="btn-ghost" onclick="refreshEmployeeDocuments()">आदेश रिफ्रेश करें</button>
+          </div>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items:start;">
+            <div>
+              <div style="font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:6px;">
+                आदेश चुनने के लिए क्लिक करें:
+              </div>
+              <div id="incomingOrdersList"></div>
+            </div>
+            <div>
+              <div style="font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:6px;">
+                चयनित आदेश का विवरण:
+              </div>
+              <div id="selectedOrderDetail" class="order-detail-box">
+                <span style="color:var(--muted);">कृपया बाईं ओर से किसी आदेश पर क्लिक करें।</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="welcome-card">
-        <h3 id="welcome-heading">DIXIT Police Portal में आपका स्वागत है</h3>
-        <p style="font-size: 14px; color: #4b5563;">ऊपर दिख रही कैंप की फ़ोटोज़ हर 5 सेकंड में अपने आप बदलती हैं। किसी भी फ़ोटो को बड़ा करके देखने के लिए उस पर क्लिक करें।</p>
-        <div class="user-details-box" id="user-details-box"></div>
+      <div class="card hidden" id="tabIgot">
+        <h3>iGOT Karmayogi Portal Tracker</h3>
+        <div class="grid" style="margin-bottom:12px;">
+          <div>
+            <label>क्या आपका iGOT कर्मयोगी पोर्टल पर पंजीकरण हो चुका है?</label>
+            <select id="igotRegSelect" onchange="handleIgotGateChange()">
+              <option value="No">No (पंजीकरण नहीं हुआ है)</option>
+              <option value="Yes">Yes (हाँ, पंजीकरण हो चुका है)</option>
+            </select>
+          </div>
+          <div id="igotReasonBox">
+            <label>अपंजीकृत होने का कारण / रिमार्क</label>
+            <input type="text" id="igotReasonInput" placeholder="कारण लिखें (उदा: iGOT ID नहीं बनी)" />
+          </div>
+        </div>
+
+        <div id="igotWorkArea">
+          <div class="grid" style="margin-bottom:14px;">
+            <div>
+              <label>साधारण कोर्स (Ordinary Courses)</label>
+              <div class="counter-box">
+                <button type="button" class="btn-ghost" onclick="stepCourse('ordInput', -1)">-</button>
+                <input type="number" id="ordInput" min="0" value="0" oninput="recalcTotalCourses()" />
+                <button type="button" class="btn-ghost" onclick="stepCourse('ordInput', 1)">+</button>
+              </div>
+            </div>
+            <div>
+              <label>AI / iGOT कोर्स (AI Courses)</label>
+              <div class="counter-box">
+                <button type="button" class="btn-ghost" onclick="stepCourse('aiInput', -1)">-</button>
+                <input type="number" id="aiInput" min="0" value="0" oninput="recalcTotalCourses()" />
+                <button type="button" class="btn-ghost" onclick="stepCourse('aiInput', 1)">+</button>
+              </div>
+            </div>
+            <div>
+              <label>कुल पूर्ण कोर्स (Total Courses)</label>
+              <input type="text" id="totalCoursesDisplay" readonly value="0" style="font-weight:700; background:#f8fafc;" />
+            </div>
+            <div>
+              <label>iGOT Remarks</label>
+              <input type="text" id="igotRemarksInput" placeholder="अतिरिक्त टिप्पणी" />
+            </div>
+          </div>
+
+          <div style="border-top:1px dashed var(--border); padding-top:12px; margin-bottom:12px;">
+            <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+              <label style="margin:0;">नया iGOT सर्टिफिकेट अपलोड करें (एक या एकाधिक)</label>
+              <button type="button" class="btn-ghost" onclick="addCertRow()">+ सर्टिफिकेट जोड़ें</button>
+            </div>
+            <div id="certRowsContainer"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="saveIgot()">iGOT जानकारी सेव करें</button>
+
+        <div class="classic-panel" id="igotSeparateCertsSection">
+          <div class="classic-panel-header">
+            <h4 class="classic-panel-title">अपलोड किए गए iGOT कोर्स सर्टिफिकेट (Uploaded iGOT Certificates)</h4>
+          </div>
+          <div id="savedCertsList" style="font-size:.85rem;"></div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="tabSearch">
+        <h3>कर्मचारी सर्च (Search Employee — Profile, iGOT &amp; Sent Documents)</h3>
+        <div class="big-search-bar">
+          <input type="text" id="dedicatedSearchInput" class="auto-upper" placeholder="नाम, Unique Code, मोबाइल नंबर, बैच नंबर या पोस्टिंग लिखें..." oninput="forceUpper(this)" onkeydown="if(event.key==='Enter') runDedicatedSearch();" />
+          <button type="button" class="btn-primary" onclick="runDedicatedSearch()">Search</button>
+        </div>
+        <div id="dedicatedSearchResults" style="font-size:.88rem; color:var(--muted);">
+          ऊपर नाम या Unique Code लिखकर <b>Search</b> बटन दबाएँ।
+        </div>
+      </div>
+
+      <div class="card hidden" id="tabAdmin">
+        <h3>Admin Desk — वेरिफ़िकेशन, कागज/दस्तावेज़ भेजें व iGOT रिपोर्ट देखें</h3>
+
+        <div class="verify-pass-box hidden" id="adminVerifyPassBox">
+          <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">
+            आईडी वेरिफ़ाई हो गई है — कृपया नया पासवर्ड सेट करें (<span id="adminVerifyTargetLabel"></span>):
+          </div>
+          <div class="row-flex">
+            <input type="text" id="adminNewPassInput" placeholder="नया पासवर्ड लिखें" style="max-width:240px;" />
+            <button type="button" class="btn-primary" onclick="submitVerifiedPassword('admin')">पासवर्ड सेव करें व WhatsApp मैसेज बनाएं</button>
+            <button type="button" class="btn-ghost" onclick="cancelVerifiedPasswordBox('admin')">रद्द करें</button>
+          </div>
+        </div>
+
+        <div class="wa-box hidden" id="adminWaWelcomeBox">
+          <div style="font-weight:700; color:var(--ok); margin-bottom:6px;">WhatsApp वेलकम मैसेज तैयार है:</div>
+          <textarea id="adminWaMessageText" rows="5" style="margin-bottom:8px;"></textarea>
+          <div class="row-flex">
+            <input type="text" id="adminWaManualMobile" placeholder="10 अंकों का मोबाइल नंबर (यदि बदलना हो)" style="max-width:220px;" />
+            <button class="btn-ok" onclick="openWhatsAppNow('admin')">WhatsApp खोलें</button>
+            <button class="btn-ghost" onclick="copyWaMessage('admin')">मैसेज कॉपी करें</button>
+          </div>
+        </div>
+
+        <div class="classic-panel" style="margin-top:0; margin-bottom:18px;">
+          <div class="classic-panel-header">
+            <h4 class="classic-panel-title">लंबित रजिस्ट्रेशन वेरिफ़िकेशन रिक्वेस्ट (Pending Requests — Admin)</h4>
+            <button type="button" class="btn-ghost" onclick="loadMasterAndAdminData()">रिफ्रेश करें</button>
+          </div>
+          <div class="table-wrap">
+            <table id="adminPendingReqTable">
+              <thead>
+                <tr>
+                  <th>Code</th><th>नाम</th><th>Rank</th><th>Posting</th><th>Mobile</th><th>iGOT</th><th>जानकारी व वेरिफ़िकेशन</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="adminReqDetailsPanel" class="hidden req-preview-box"></div>
+        </div>
+
+        <div class="grid" style="margin-bottom:12px;">
+          <div>
+            <label>किसको भेजना है (To Unique Code या ALL)</label>
+            <input type="text" id="docToCode" class="auto-upper" placeholder="जैसे: EMP001 या ALL" oninput="forceUpper(this)" />
+          </div>
+          <div>
+            <label>विषय (Subject)</label>
+            <input type="text" id="docSubject" placeholder="कागज/आदेश का विषय" />
+          </div>
+          <div>
+            <label>फ़ाइल / PDF अपलोड</label>
+            <input type="file" id="docFile" accept=".pdf,image/*,.doc,.docx" />
+          </div>
+          <div>
+            <label>रिमार्क</label>
+            <input type="text" id="docRemarks" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="sendAdminDoc()">दस्तावेज़ भेजें</button>
+
+        <div class="classic-panel" style="margin-top:18px;">
+          <div class="classic-panel-header">
+            <h4 class="classic-panel-title">भेजे गए दस्तावेज़ों का इतिहास (Sent Documents History)</h4>
+            <button type="button" class="btn-ghost" onclick="loadMasterAndAdminData()">रिफ्रेश करें</button>
+          </div>
+          <div class="table-wrap">
+            <table id="adminSentDocsTable">
+              <thead>
+                <tr>
+                  <th>दिनांक</th><th>To ID</th><th>कर्मचारी का नाम</th><th>Posting</th><th>विषय</th><th>रिमार्क</th><th>लिंक</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h4>iGOT कर्मयोगी स्थिति अवलोकन (Sent Count सहित)</h4>
+          <div class="table-wrap">
+            <table id="adminIgotTable">
+              <thead>
+                <tr>
+                  <th>Unique Code</th><th>नाम</th><th>Posting</th><th>iGOT Status</th><th>Ord</th><th>AI</th><th>Total</th><th>Sent Docs</th><th>Last Sent</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="tabMaster">
+        <h3>Master Control Panel</h3>
+
+        <div class="stats-grid" id="masterStatsGrid"></div>
+
+        <div class="verify-pass-box hidden" id="masterVerifyPassBox">
+          <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">
+            आईडी वेरिफ़ाई हो गई है — कृपया नया पासवर्ड सेट करें (<span id="masterVerifyTargetLabel"></span>):
+          </div>
+          <div class="row-flex">
+            <input type="text" id="masterNewPassInput" placeholder="नया पासवर्ड लिखें" style="max-width:240px;" />
+            <button type="button" class="btn-primary" onclick="submitVerifiedPassword('master')">पासवर्ड सेव करें व WhatsApp मैसेज बनाएं</button>
+            <button type="button" class="btn-ghost" onclick="cancelVerifiedPasswordBox('master')">रद्द करें</button>
+          </div>
+        </div>
+
+        <div class="wa-box hidden" id="waWelcomeBox">
+          <div style="font-weight:700; color:var(--ok); margin-bottom:6px;">WhatsApp वेलकम मैसेज तैयार है:</div>
+          <textarea id="waMessageText" rows="5" style="margin-bottom:8px;"></textarea>
+          <div class="row-flex">
+            <input type="text" id="waManualMobile" placeholder="10 अंकों का मोबाइल नंबर (यदि बदलना हो)" style="max-width:220px;" />
+            <button class="btn-ok" onclick="openWhatsAppNow('master')">WhatsApp खोलें</button>
+            <button class="btn-ghost" onclick="copyWaMessage('master')">मैसेज कॉपी करें</button>
+          </div>
+        </div>
+
+        <div class="sub-tabs" id="masterSubTabs">
+          <button class="sub-tab-btn active" onclick="switchMasterSubTab('mSubPending', this)">Pending Requests</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubAdminRole', this)">Admin Role</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubReg', this)">iGOT Registered List</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubUnreg', this)">iGOT Unregistered List</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubSummary', this)">Posting Summary</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubSentDocs', this)">Sent Documents</button>
+          <button class="sub-tab-btn" onclick="switchMasterSubTab('mSubTools', this)">Lock / Reset / Delete</button>
+        </div>
+
+        <div id="mSubPending">
+          <h4>लंबित रजिस्ट्रेशन वेरिफ़िकेशन रिक्वेस्ट (Pending Requests)</h4>
+          <div class="table-wrap">
+            <table id="pendingReqTable">
+              <thead>
+                <tr>
+                  <th>Code</th><th>नाम</th><th>Rank</th><th>Posting</th><th>Mobile</th><th>iGOT</th><th>जानकारी व वेरिफ़िकेशन</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="masterReqDetailsPanel" class="hidden req-preview-box"></div>
+        </div>
+
+        <div id="mSubAdminRole" class="hidden">
+          <h4>किसी कर्मचारी को Admin बनाएं या वापस Employee करें (Admin Role Assignment)</h4>
+          <div class="grid" style="margin-bottom:14px; max-width:680px;">
+            <div>
+              <label>कर्मचारी का Unique Code *</label>
+              <input type="text" id="roleAssignCodeInput" class="auto-upper" placeholder="जैसे: EMP001" oninput="forceUpper(this)" />
+            </div>
+            <div>
+              <label>भूमिका चुनें (Role)</label>
+              <select id="roleAssignSelect">
+                <option value="Admin">Admin</option>
+                <option value="Employee">Employee</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn-primary" onclick="assignEmployeeRole()">Role अपडेट करें</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="roleDirectoryTable">
+              <thead>
+                <tr>
+                  <th>Unique Code</th><th>नाम</th><th>Rank</th><th>Posting</th><th>वर्तमान Role</th><th>त्वरित कार्रवाई</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mSubReg" class="hidden">
+          <h4>iGOT पंजीकृत कर्मचारी (Registered List)</h4>
+          <div class="table-wrap">
+            <table id="regListTable">
+              <thead><tr><th>Code</th><th>नाम</th><th>Rank</th><th>Posting</th><th>Ordinary</th><th>AI</th><th>Total Courses</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mSubUnreg" class="hidden">
+          <h4>iGOT अपंजीकृत कर्मचारी (Unregistered List)</h4>
+          <div class="table-wrap">
+            <table id="unregListTable">
+              <thead><tr><th>Code</th><th>नाम</th><th>Rank</th><th>Posting</th><th>कारण</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mSubSummary" class="hidden">
+          <h4>Posting / Camp अनुसार सारांश</h4>
+          <div class="table-wrap">
+            <table id="postingSummaryTable">
+              <thead><tr><th>Posting</th><th>Total</th><th>Registered</th><th>Unregistered</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mSubSentDocs" class="hidden">
+          <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+            <h4 style="margin:0;">भेजे गए दस्तावेज़ों का पूरा रिकॉर्ड (Master Sent Documents History)</h4>
+            <input type="text" id="masterDocFilter" class="auto-upper" placeholder="ID, नाम या विषय से फ़िल्टर करें..." style="max-width:260px;" oninput="forceUpper(this); renderMasterSentDocs();" />
+          </div>
+          <div class="table-wrap">
+            <table id="masterSentDocsTable">
+              <thead>
+                <tr>
+                  <th>दिनांक</th><th>To ID</th><th>कर्मचारी का नाम</th><th>Rank</th><th>Posting</th><th>विषय</th><th>रिमार्क</th><th>दस्तावेज़</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mSubTools" class="hidden">
+          <div class="grid">
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+              <h4>यूनिक कोड Lock / Allow (Unlock)</h4>
+              <input type="text" id="lockCodeInput" class="auto-upper" placeholder="Unique Code" style="margin-bottom:8px;" oninput="forceUpper(this)" />
+              <input type="text" id="lockReasonInput" placeholder="कारण (वैकल्पिक)" style="margin-bottom:8px;" />
+              <div class="row-flex">
+                <button class="btn-err" onclick="toggleCodeLock(true)">Lock करें</button>
+                <button class="btn-ok" onclick="toggleCodeLock(false)">Allow (Unlock) करें</button>
+              </div>
+            </div>
+
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+              <h4>पासवर्ड बदलें (Reset Password)</h4>
+              <input type="text" id="resetCodeInput" class="auto-upper" placeholder="Unique Code" style="margin-bottom:8px;" oninput="forceUpper(this)" />
+              <input type="text" id="resetPassInput" placeholder="नया पासवर्ड" style="margin-bottom:8px;" />
+              <button class="btn-primary" onclick="resetUserPassword()">पासवर्ड अपडेट करें</button>
+            </div>
+
+            <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+              <h4>कर्मचारी डिलीट करें (Delete Record)</h4>
+              <input type="text" id="delCodeInput" class="auto-upper" placeholder="हटाने के लिए Unique Code" style="margin-bottom:8px;" oninput="forceUpper(this)" />
+              <button class="btn-err" onclick="deleteUserRecord()">सभी जगह से डिलीट करें</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-
-  </main>
-
-  <!-- फ़ोटो फुल स्क्रीन मॉडल -->
-  <div id="image-modal" onclick="closeModal()">
-    <span class="close-modal">&times;</span>
-    <img id="modal-img" src="" alt="Camp Full View">
   </div>
 
-  <!-- फ़ुटर -->
-  <footer class="portal-footer">
-    <div class="footer-grid">
-      <div class="footer-box">
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
         <h4>About Us</h4>
-        <p><strong>DIXIT Police Portal Johila Umaria</strong></p>
-        <p>कर्मचारी रिकॉर्ड प्रबंधन, वेरिफिकेशन, डॉक्यूमेंट डिस्पैच और iGOT कर्मयोगी प्रशिक्षण ट्रैकिंग के लिए एक एकीकृत डिजिटल पोर्टल।</p>
+        <p><b>DIXIT Police Portal Johila Umaria</b> — कर्मचारी रिकॉर्ड प्रबंधन, वेरिफ़िकेशन, डॉक्यूमेंट डिस्पैच और iGOT Karmayogi प्रशिक्षण ट्रैकिंग के लिए एक एकीकृत डिजिटल पोर्टल।</p>
       </div>
-
-      <div class="footer-box">
+      <div class="footer-col">
         <h4>Contact Us</h4>
-        <p><strong>प्रशासक:</strong> ऋषभ दीक्षित (Rishabh Dixit)</p>
-        <p><strong>फ़ोन नंबर:</strong> 7611172735</p>
-        <p><strong>ईमेल:</strong> panditrishab082@gmail.com</p>
+        <p><b>प्रशासक:</b> Rishabh Dixit</p>
+        <p><b>फ़ोन:</b> <a href="tel:+917611172735">+91 7611172735</a></p>
+        <p><b>ईमेल:</b> <a href="mailto:panditrishab082@gmail.com">panditrishab082@gmail.com</a></p>
       </div>
-
-      <div class="footer-box">
+      <div class="footer-col">
         <h4>Location &amp; Portal Info</h4>
-        <p><strong>स्थान:</strong> जोहिला, उमरिया, मध्य प्रदेश</p>
-        <p><strong>नोट:</strong> नया पंजीकरण जानकारी सत्यापित और वेरीफाई होने के बाद ही सक्रिय होता है।</p>
+        <p>Johilla, Umaria, Madhya Pradesh</p>
+        <p>नोट: नया पंजीकरण जानकारी सत्यापित और वेरिफ़ाई होने के बाद ही सक्रिय होता है।</p>
       </div>
     </div>
-
     <div class="footer-bottom">
-      &copy; 2027 DIXIT Police Portal Johila Umaria. All rights reserved.
+      &copy; 2027 DIXIT Police Portal Johila Umaria | Developed &amp; Managed by Rishabh Dixit
     </div>
   </footer>
 
+  <div id="toast" class="toast hidden"></div>
+
   <script>
-    // Google Apps Script Web App URL (/exec)
+    // ===== GitHub Pages / Android WebView -> Google Apps Script Bridge =====
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAJVT4mvtOGbiifQazNCAC68Buy5gdR9hyqDzgOh50jyy1pH5I7NpYRjqnRQbFMNXdqw/exec";
 
-    // Apps Script को POST (और CORS ब्लॉक होने पर JSONP fallback) से कॉल करने का हेल्पर
-    async function callAppsScript(payload) {
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const text = await res.text();
-        return JSON.parse(text);
-      } catch (err) {
-        return await callAppsScriptJsonp(payload);
-      }
-    }
-
-    function callAppsScriptJsonp(paramsObj) {
-      return new Promise((resolve, reject) => {
-        const callbackName = "portalCallback_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        const script = document.createElement("script");
-        const query = new URLSearchParams({
-          ...paramsObj,
-          callback: callbackName
-        }).toString();
-
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error("Apps Script से जवाब आने में समय लग रहा है।"));
-        }, 15000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[callbackName];
-          if (script.parentNode) script.parentNode.removeChild(script);
+    function createRunner(handlers) {
+      const h = Object.assign({ success: null, failure: null }, handlers || {});
+      return new Proxy({}, {
+        get: function(_, propName) {
+          if (propName === 'withSuccessHandler') {
+            return function(cb) {
+              return createRunner({ success: cb, failure: h.failure });
+            };
+          }
+          if (propName === 'withFailureHandler') {
+            return function(cb) {
+              return createRunner({ success: h.success, failure: cb });
+            };
+          }
+          return function() {
+            const args = Array.prototype.slice.call(arguments);
+            fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: String(propName), args: args })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              if (typeof h.success === 'function') h.success(data);
+            })
+            .catch(function(err) {
+              if (typeof h.failure === 'function') h.failure(err);
+              else if (typeof showToast === 'function') showToast('कनेक्शन त्रुटि: ' + err.message);
+            });
+          };
         }
-
-        window[callbackName] = function (data) {
-          cleanup();
-          resolve(data);
-        };
-
-        script.onerror = function () {
-          cleanup();
-          reject(new Error("Apps Script कनेक्शन विफल रहा।"));
-        };
-
-        script.src = APPS_SCRIPT_URL + "?" + query;
-        document.body.appendChild(script);
       });
     }
 
-    // टैब स्विच (लॉगिन / नया रजिस्ट्रेशन)
-    function switchTab(tab) {
-      const loginForm = document.getElementById('login-form');
-      const registerForm = document.getElementById('register-form');
-      const tabLogin = document.getElementById('tab-login');
-      const tabRegister = document.getElementById('tab-register');
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      window.google = { script: { run: createRunner() } };
+    }
 
-      document.getElementById('login-status').textContent = "";
-      document.getElementById('code-status').textContent = "";
+    // PWA Manifest injection for Android packaging tools (PWABuilder / TWA)
+    (function attachDynamicManifest() {
+      try {
+        const manifestObj = {
+          name: "DIXIT Police Portal Johila Umaria",
+          short_name: "DIXIT Police",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#eef2f6",
+          theme_color: "#0f294a"
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
 
-      if (tab === 'login') {
-        loginForm.style.display = 'block';
-        registerForm.style.display = 'none';
-        tabLogin.classList.add('active');
-        tabRegister.classList.remove('active');
-      } else {
-        loginForm.style.display = 'none';
-        registerForm.style.display = 'block';
-        tabLogin.classList.remove('active');
-        tabRegister.classList.add('active');
+    let CURRENT_USER = null;
+    let RECEIVED_LETTERS = [];
+    let MASTER_DATA = null;
+    let SELECTED_ORDER_IDX = 0;
+    let ACTIVE_VERIFY_REQUEST_ID = null;
+
+    function forceUpper(el) {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.toUpperCase();
+      if (start !== null && end !== null) {
+        el.setSelectionRange(start, end);
       }
     }
 
-    // यूनिक कोड जांच (Google Apps Script के साथ जुड़ा हुआ)
-    async function checkUniqueCode() {
-      const codeInput = document.getElementById('uniqueCode');
-      const codeBtn = document.getElementById('code-btn');
-      const statusEl = document.getElementById('code-status');
-      const code = codeInput.value.trim().toUpperCase();
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
+    }
 
+    function dashIfEmpty(v) {
+      return (v === null || v === undefined || String(v).trim() === '') ? '-' : String(v);
+    }
+
+    function resolveImageSrc(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      const m1 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m1 && m1[1]) {
+        return 'https://drive.google.com/thumbnail?id=' + m1[1] + '&sz=w1000';
+      }
+      const m2 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m2 && m2[1]) {
+        return 'https://drive.google.com/thumbnail?id=' + m2[1] + '&sz=w1000';
+      }
+      return s;
+    }
+
+    function renderPhotoElement(url, labelText, sizePx) {
+      const px = sizePx || 96;
+      const src = resolveImageSrc(url);
+      if (!src) {
+        return `<div class="profile-photo" style="width:${px}px;height:${px}px;">${labelText || 'No Photo'}</div>`;
+      }
+      return `
+        <div class="profile-photo" style="width:${px}px;height:${px}px;overflow:hidden;padding:0;">
+          <img src="${src}" alt="Photo" style="width:100%;height:100%;object-fit:cover;"
+               onerror="this.parentElement.innerHTML='<span>फ़ोटो लोड नहीं हुई</span>';" />
+        </div>
+      `;
+    }
+
+    function toggleOther(selectId, inputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(inputId);
+      if (sel.value === 'Other') inp.classList.remove('hidden');
+      else { inp.classList.add('hidden'); inp.value = ''; }
+    }
+
+    function getSelectOrOther(selectId, inputId) {
+      const sel = document.getElementById(selectId).value;
+      if (sel === 'Other') return document.getElementById(inputId).value.trim().toUpperCase() || 'OTHER';
+      return sel;
+    }
+
+    function toggleRegIgotReason() {
+      const val = document.getElementById('regIgotStatus').value;
+      const wrap = document.getElementById('regIgotReasonWrap');
+      if (val === 'No') wrap.classList.remove('hidden');
+      else wrap.classList.add('hidden');
+    }
+
+    function checkCodeGate() {
+      const raw = document.getElementById('gateCodeInput').value.trim().toUpperCase();
+      const msgEl = document.getElementById('gateStatusMsg');
+      if (!raw) {
+        msgEl.style.color = 'var(--err)';
+        msgEl.textContent = 'कृपया पहले Unique Code डालें।';
+        return;
+      }
+      msgEl.style.color = 'var(--muted)';
+      msgEl.textContent = 'जांच की जा रही है...';
+
+      google.script.run.withSuccessHandler(res => {
+        if (res.ok) {
+          msgEl.style.color = 'var(--ok)';
+          msgEl.textContent = res.message;
+          document.getElementById('regCode').value = res.code;
+          document.getElementById('regLockedCodeDisplay').textContent = res.code;
+          document.getElementById('registrationFormCard').classList.remove('hidden');
+          toggleRegIgotReason();
+        } else {
+          msgEl.style.color = 'var(--err)';
+          msgEl.textContent = res.message;
+          document.getElementById('registrationFormCard').classList.add('hidden');
+        }
+      }).withFailureHandler(err => {
+        msgEl.style.color = 'var(--err)';
+        msgEl.textContent = 'कनेक्शन त्रुटि: ' + (err && err.message ? err.message : err);
+      }).checkUniqueCodeAvailability(raw);
+    }
+
+    function cancelRegistration() {
+      document.getElementById('registrationFormCard').classList.add('hidden');
+      document.getElementById('gateStatusMsg').textContent = '';
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.split(',')[1];
+          resolve({ name: file.name, mimeType: file.type, base64: base64 });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitRegistration() {
+      const photoFileObj = document.getElementById('regPhoto').files[0];
+      const photoData = await readFileAsBase64(photoFileObj);
+
+      const payload = {
+        uniqueCode: document.getElementById('regCode').value.trim().toUpperCase(),
+        employeeName: document.getElementById('regName').value.trim().toUpperCase(),
+        rank: getSelectOrOther('regRank', 'regRankOther'),
+        batchNumber: document.getElementById('regBatch').value.trim(),
+        unit: document.getElementById('regUnit').value.trim().toUpperCase(),
+        posting: getSelectOrOther('regPosting', 'regPostingOther'),
+        gradePay: document.getElementById('regGradePay').value,
+        fatherName: document.getElementById('regFather').value.trim().toUpperCase(),
+        motherName: document.getElementById('regMother').value.trim().toUpperCase(),
+        bloodGroup: document.getElementById('regBlood').value,
+        relativeRelation: getSelectOrOther('regRelType', 'regRelOther'),
+        relativeName: document.getElementById('regRelName').value.trim().toUpperCase(),
+        dob: document.getElementById('regDob').value,
+        doj: document.getElementById('regDoj').value,
+        deploymentDate: document.getElementById('regDeploy').value,
+        campDate: document.getElementById('regCamp').value,
+        mobile: document.getElementById('regMobile').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        currentAddress: document.getElementById('regCurAddr').value.trim().toUpperCase(),
+        permanentAddress: document.getElementById('regPermAddr').value.trim().toUpperCase(),
+        aadhaar: document.getElementById('regAadhaar').value.trim(),
+        pan: document.getElementById('regPan').value.trim().toUpperCase(),
+        bankAccount: document.getElementById('regBank').value.trim(),
+        ifsc: document.getElementById('regIfsc').value.trim().toUpperCase(),
+        photoFile: photoData,
+        igotRegistered: document.getElementById('regIgotStatus').value,
+        igotReason: document.getElementById('regIgotReason').value.trim()
+      };
+
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok) {
+          document.getElementById('registrationFormCard').classList.add('hidden');
+          document.getElementById('gateCodeInput').value = '';
+          document.getElementById('gateStatusMsg').textContent = '';
+        }
+      }).withFailureHandler(err => {
+        showToast('त्रुटि: ' + (err && err.message ? err.message : err));
+      }).submitRegistrationRequest(payload);
+    }
+
+    function handleLogin() {
+      const code = document.getElementById('loginCode').value.trim().toUpperCase();
+      const pass = document.getElementById('loginPass').value.trim();
+      google.script.run.withSuccessHandler(res => {
+        if (!res.ok) {
+          showToast(res.message);
+          return;
+        }
+        CURRENT_USER = res.user;
+        RECEIVED_LETTERS = res.receivedLetters || [];
+        SELECTED_ORDER_IDX = 0;
+        onLoginSuccess();
+      }).withFailureHandler(err => {
+        showToast('लॉगिन त्रुटि: ' + (err && err.message ? err.message : err));
+      }).loginUser(code, pass);
+    }
+
+    function logout() {
+      CURRENT_USER = null;
+      RECEIVED_LETTERS = [];
+      MASTER_DATA = null;
+      SELECTED_ORDER_IDX = 0;
+      ACTIVE_VERIFY_REQUEST_ID = null;
+      document.getElementById('portalSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('sessionBadge').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('loginPass').value = '';
+    }
+
+    function onLoginSuccess() {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('portalSection').classList.remove('hidden');
+      document.getElementById('sessionBadge').textContent = CURRENT_USER.employeeName + ' (' + CURRENT_USER.uniqueCode + ')';
+      document.getElementById('sessionBadge').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      buildTabsByRole();
+    }
+
+    function buildTabsByRole() {
+      const role = CURRENT_USER.role;
+      const tabsEl = document.getElementById('portalTabs');
+      tabsEl.innerHTML = '';
+
+      const available = [];
+      if (role === 'Master') {
+        available.push({ id: 'tabMaster', label: 'Master Panel' });
+        available.push({ id: 'tabAdmin', label: 'Admin Desk & iGOT' });
+        available.push({ id: 'tabSearch', label: 'Search' });
+      } else if (role === 'Admin') {
+        available.push({ id: 'tabAdmin', label: 'Admin Desk & iGOT' });
+        available.push({ id: 'tabSearch', label: 'Search' });
+        available.push({ id: 'tabProfile', label: 'मेरी प्रोफ़ाइल व आदेश' });
+        available.push({ id: 'tabIgot', label: 'iGOT Karmayogi' });
+      } else {
+        available.push({ id: 'tabProfile', label: 'मेरी प्रोफ़ाइल व आदेश' });
+        available.push({ id: 'tabIgot', label: 'iGOT Karmayogi' });
+      }
+
+      available.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+        btn.textContent = t.label;
+        btn.onclick = () => switchTab(t.id, btn);
+        tabsEl.appendChild(btn);
+      });
+
+      if (available.length > 0) {
+        switchTab(available[0].id, tabsEl.firstChild);
+      }
+    }
+
+    function switchTab(tabId, btnEl) {
+      ['tabProfile', 'tabIgot', 'tabAdmin', 'tabMaster', 'tabSearch'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.remove('hidden');
+      if (btnEl) btnEl.classList.add('active');
+
+      if (tabId === 'tabProfile') renderProfileTab();
+      if (tabId === 'tabIgot') renderIgotTab();
+      if (tabId === 'tabAdmin' || tabId === 'tabMaster') loadMasterAndAdminData();
+    }
+
+    function switchMasterSubTab(subId, btnEl) {
+      ['mSubPending', 'mSubAdminRole', 'mSubReg', 'mSubUnreg', 'mSubSummary', 'mSubSentDocs', 'mSubTools'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.querySelectorAll('#masterSubTabs .sub-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(subId).classList.remove('hidden');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function refreshEmployeeDocuments() {
+      if (!CURRENT_USER || !CURRENT_USER.uniqueCode) return;
+      google.script.run.withSuccessHandler(res => {
+        if (res && res.ok) {
+          RECEIVED_LETTERS = res.documents || [];
+          SELECTED_ORDER_IDX = 0;
+          renderIncomingOrdersSection();
+          showToast('आए हुए आदेश अपडेट हो गए हैं।');
+        }
+      }).getEmployeeDocuments(CURRENT_USER.uniqueCode);
+    }
+
+    function selectIncomingOrder(idx) {
+      SELECTED_ORDER_IDX = idx;
+      renderIncomingOrdersSection();
+    }
+
+    function renderIncomingOrdersSection() {
+      const listEl = document.getElementById('incomingOrdersList');
+      const detailEl = document.getElementById('selectedOrderDetail');
+
+      if (!RECEIVED_LETTERS || RECEIVED_LETTERS.length === 0) {
+        listEl.innerHTML = '<div style="color:var(--muted); font-size:.84rem;">अभी कोई आया हुआ आदेश या पत्र उपलब्ध नहीं है।</div>';
+        detailEl.innerHTML = '<span style="color:var(--muted);">कोई आदेश प्राप्त नहीं हुआ है।</span>';
+        return;
+      }
+
+      if (SELECTED_ORDER_IDX >= RECEIVED_LETTERS.length) {
+        SELECTED_ORDER_IDX = 0;
+      }
+
+      listEl.innerHTML = RECEIVED_LETTERS.map((d, idx) => {
+        const activeClass = (idx === SELECTED_ORDER_IDX) ? 'active' : '';
+        return `
+          <button type="button" class="order-list-btn ${activeClass}" onclick="selectIncomingOrder(${idx})">
+            <div>
+              <div style="font-weight:700; color:var(--navy);">${idx + 1}. ${dashIfEmpty(d.subject)}</div>
+              <div style="font-size:.78rem; color:var(--muted);">दिनांक: ${dashIfEmpty(d.sentAt)} | प्रेषक: ${dashIfEmpty(d.fromCode)}</div>
+            </div>
+            <span style="font-size:.78rem; font-weight:700; color:var(--accent);">देखें →</span>
+          </button>
+        `;
+      }).join('');
+
+      const item = RECEIVED_LETTERS[SELECTED_ORDER_IDX];
+      const fileLink = resolveImageSrc(item.fileUrl);
+      detailEl.innerHTML = `
+        <div style="font-weight:700; font-size:.95rem; color:var(--navy); margin-bottom:6px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+          ${dashIfEmpty(item.subject)}
+        </div>
+        <div><b>आदेश ID:</b> ${dashIfEmpty(item.docId)}</div>
+        <div><b>दिनांक:</b> ${dashIfEmpty(item.sentAt)}</div>
+        <div><b>प्रेषक (From):</b> ${dashIfEmpty(item.fromCode)} | <b>प्राप्तकर्ता (To):</b> ${dashIfEmpty(item.toCode)}</div>
+        <div><b>रिमार्क / विवरण:</b> ${dashIfEmpty(item.remarks)}</div>
+        <div style="margin-top:8px;">
+          ${fileLink
+            ? `<a href="${fileLink}" target="_blank" style="font-weight:700; color:var(--navy);">संलग्न दस्तावेज़ / आदेश खोलें ↗</a>`
+            : '<span style="color:var(--muted);">कोई फ़ाइल संलग्न नहीं है।</span>'}
+        </div>
+      `;
+    }
+
+    function renderProfileTab() {
+      const p = CURRENT_USER;
+      const photoHtml = renderPhotoElement(p.photoUrl, 'No Photo', 96);
+
+      document.getElementById('profileViewContent').innerHTML = `
+        <div class="row-flex" style="margin-bottom:14px;">
+          ${photoHtml}
+          <div>
+            <div style="font-size:1.1rem; font-weight:700;">${dashIfEmpty(p.employeeName)}</div>
+            <div style="font-size:.86rem; color:var(--muted);">Unique Code: ${dashIfEmpty(p.uniqueCode)} | Rank: ${dashIfEmpty(p.rank)} | Posting: ${dashIfEmpty(p.posting)}</div>
+          </div>
+        </div>
+        <div class="grid" style="font-size:.88rem;">
+          <div><b>Batch / Badge:</b> ${dashIfEmpty(p.batchNumber)}</div>
+          <div><b>Unit:</b> ${dashIfEmpty(p.unit)}</div>
+          <div><b>Grade Pay:</b> ${dashIfEmpty(p.gradePay)}</div>
+          <div><b>Blood Group:</b> ${dashIfEmpty(p.bloodGroup)}</div>
+          <div><b>Father's Name:</b> ${dashIfEmpty(p.fatherName)}</div>
+          <div><b>Mother's Name:</b> ${dashIfEmpty(p.motherName)}</div>
+          <div><b>Relative:</b> ${dashIfEmpty(p.relativeRelation)} - ${dashIfEmpty(p.relativeName)}</div>
+          <div><b>DOB:</b> ${dashIfEmpty(p.dob)}</div>
+          <div><b>DOJ:</b> ${dashIfEmpty(p.doj)}</div>
+          <div><b>Deployment Date:</b> ${dashIfEmpty(p.deploymentDate)}</div>
+          <div><b>Camp Date:</b> ${dashIfEmpty(p.campDate)}</div>
+          <div><b>Mobile:</b> ${dashIfEmpty(p.mobile)}</div>
+          <div><b>Email:</b> ${dashIfEmpty(p.email)}</div>
+          <div><b>Aadhaar:</b> ${dashIfEmpty(p.aadhaar)}</div>
+          <div><b>PAN:</b> ${dashIfEmpty(p.pan)}</div>
+          <div><b>Bank Account:</b> ${dashIfEmpty(p.bankAccount)}</div>
+          <div><b>IFSC:</b> ${dashIfEmpty(p.ifsc)}</div>
+          <div><b>Current Address:</b> ${dashIfEmpty(p.currentAddress)}</div>
+          <div><b>Permanent Address:</b> ${dashIfEmpty(p.permanentAddress)}</div>
+        </div>
+      `;
+
+      renderIncomingOrdersSection();
+    }
+
+    function renderIgotTab() {
+      const p = CURRENT_USER;
+      document.getElementById('igotRegSelect').value = p.igotRegistered || 'No';
+      document.getElementById('igotReasonInput').value = p.igotReason || '';
+      document.getElementById('ordInput').value = Number(p.ordinaryCourses || 0);
+      document.getElementById('aiInput').value = Number(p.aiCourses || 0);
+      document.getElementById('igotRemarksInput').value = p.igotRemarks || '';
+      document.getElementById('certRowsContainer').innerHTML = '';
+      addCertRow();
+
+      const certs = p.certificates || [];
+      const certListEl = document.getElementById('savedCertsList');
+      if (certs.length === 0) {
+        certListEl.innerHTML = '<span style="color:var(--muted);">अभी कोई iGOT सर्टिफिकेट अपलोड नहीं है।</span>';
+      } else {
+        certListEl.innerHTML = certs.map((c, idx) => {
+          const link = resolveImageSrc(c.url);
+          return `<div class="doc-card">${idx + 1}. <b>${dashIfEmpty(c.courseName)}</b> (${dashIfEmpty(c.fileName)}) — ${link ? `<a href="${link}" target="_blank">सर्टिफिकेट देखें</a>` : '-'} <span style="color:var(--muted);">[${dashIfEmpty(c.uploadedAt)}]</span></div>`;
+        }).join('');
+      }
+
+      recalcTotalCourses();
+      handleIgotGateChange();
+    }
+
+    function handleIgotGateChange() {
+      const isReg = document.getElementById('igotRegSelect').value === 'Yes';
+      document.getElementById('igotReasonBox').classList.toggle('hidden', isReg);
+      document.getElementById('igotWorkArea').classList.toggle('hidden', !isReg);
+    }
+
+    function stepCourse(inputId, delta) {
+      const el = document.getElementById(inputId);
+      const nextVal = Math.max(0, (Number(el.value) || 0) + delta);
+      el.value = nextVal;
+      recalcTotalCourses();
+    }
+
+    function recalcTotalCourses() {
+      const ord = Math.max(0, Number(document.getElementById('ordInput').value) || 0);
+      const ai = Math.max(0, Number(document.getElementById('aiInput').value) || 0);
+      document.getElementById('totalCoursesDisplay').value = ord + ai;
+    }
+
+    function addCertRow() {
+      const container = document.getElementById('certRowsContainer');
+      const div = document.createElement('div');
+      div.className = 'row-flex cert-item';
+      div.style.marginBottom = '8px';
+      div.innerHTML = `
+        <input type="text" class="cert-course-name" placeholder="Course Name (जैसे: Cyber Safety)" style="flex:1; min-width:180px;" />
+        <input type="file" class="cert-file-input" accept=".pdf,image/*" style="flex:1; min-width:180px;" />
+        <button type="button" class="btn-ghost" onclick="this.parentElement.remove()">हटाएं</button>
+      `;
+      container.appendChild(div);
+    }
+
+    async function saveIgot() {
+      const certItems = document.querySelectorAll('#certRowsContainer .cert-item');
+      const newCertificates = [];
+      for (let i = 0; i < certItems.length; i++) {
+        const courseName = certItems[i].querySelector('.cert-course-name').value.trim();
+        const fileObj = certItems[i].querySelector('.cert-file-input').files[0];
+        if (fileObj) {
+          const fileData = await readFileAsBase64(fileObj);
+          newCertificates.push({ courseName: courseName || 'iGOT Certificate', file: fileData });
+        }
+      }
+
+      const payload = {
+        uniqueCode: CURRENT_USER.uniqueCode,
+        igotRegistered: document.getElementById('igotRegSelect').value,
+        igotReason: document.getElementById('igotReasonInput').value.trim(),
+        ordinaryCourses: Number(document.getElementById('ordInput').value) || 0,
+        aiCourses: Number(document.getElementById('aiInput').value) || 0,
+        igotRemarks: document.getElementById('igotRemarksInput').value.trim(),
+        newCertificates: newCertificates
+      };
+
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok && res.profile) {
+          CURRENT_USER = res.profile;
+          renderIgotTab();
+        }
+      }).updateIgotData(payload);
+    }
+
+    async function sendAdminDoc() {
+      const fileObj = document.getElementById('docFile').files[0];
+      const fileData = await readFileAsBase64(fileObj);
+      const payload = {
+        fromCode: CURRENT_USER.uniqueCode,
+        toCode: document.getElementById('docToCode').value.trim().toUpperCase() || 'ALL',
+        subject: document.getElementById('docSubject').value.trim(),
+        remarks: document.getElementById('docRemarks').value.trim(),
+        file: fileData
+      };
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok) {
+          document.getElementById('docSubject').value = '';
+          document.getElementById('docRemarks').value = '';
+          document.getElementById('docFile').value = '';
+          loadMasterAndAdminData();
+        }
+      }).dispatchDocumentByAdmin(payload);
+    }
+
+    function inspectPendingRequest(requestId, scope) {
+      if (!MASTER_DATA || !MASTER_DATA.pendingRequests) return;
+      const req = MASTER_DATA.pendingRequests.find(item => String(item.requestId) === String(requestId));
+      const panelId = (scope === 'admin') ? 'adminReqDetailsPanel' : 'masterReqDetailsPanel';
+      const panel = document.getElementById(panelId);
+      if (!req || !panel) return;
+
+      const photoHtml = renderPhotoElement(req.photoUrl, 'No Photo', 96);
+      panel.innerHTML = `
+        <div class="row-flex" style="justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px;">
+          <div class="row-flex">
+            ${photoHtml}
+            <div>
+              <div style="font-size:1.05rem; font-weight:700; color:var(--navy);">
+                ${dashIfEmpty(req.employeeName)} (${dashIfEmpty(req.uniqueCode)})
+              </div>
+              <div style="font-size:.83rem; color:var(--muted);">
+                प्रस्तुत तिथि: ${dashIfEmpty(req.submittedAt)} | Rank: ${dashIfEmpty(req.rank)} | Posting: ${dashIfEmpty(req.posting)}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('${panelId}').classList.add('hidden')">बंद करें</button>
+        </div>
+
+        <div class="grid" style="font-size:.85rem; margin-bottom:12px;">
+          <div><b>Batch / Badge Number:</b> ${dashIfEmpty(req.batchNumber)}</div>
+          <div><b>Unit:</b> ${dashIfEmpty(req.unit)}</div>
+          <div><b>Grade Pay:</b> ${dashIfEmpty(req.gradePay)}</div>
+          <div><b>Blood Group:</b> ${dashIfEmpty(req.bloodGroup)}</div>
+          <div><b>Father's Name:</b> ${dashIfEmpty(req.fatherName)}</div>
+          <div><b>Mother's Name:</b> ${dashIfEmpty(req.motherName)}</div>
+          <div><b>Relative Relation:</b> ${dashIfEmpty(req.relativeRelation)}</div>
+          <div><b>Relative Name:</b> ${dashIfEmpty(req.relativeName)}</div>
+          <div><b>Date of Birth:</b> ${dashIfEmpty(req.dob)}</div>
+          <div><b>Date of Joining:</b> ${dashIfEmpty(req.doj)}</div>
+          <div><b>Deployment Date:</b> ${dashIfEmpty(req.deploymentDate)}</div>
+          <div><b>Camp Date:</b> ${dashIfEmpty(req.campDate)}</div>
+          <div><b>Mobile:</b> ${dashIfEmpty(req.mobile)}</div>
+          <div><b>Email:</b> ${dashIfEmpty(req.email)}</div>
+          <div><b>Aadhaar:</b> ${dashIfEmpty(req.aadhaar)}</div>
+          <div><b>PAN:</b> ${dashIfEmpty(req.pan)}</div>
+          <div><b>Bank Account:</b> ${dashIfEmpty(req.bankAccount)}</div>
+          <div><b>IFSC:</b> ${dashIfEmpty(req.ifsc)}</div>
+          <div><b>Current Address:</b> ${dashIfEmpty(req.currentAddress)}</div>
+          <div><b>Permanent Address:</b> ${dashIfEmpty(req.permanentAddress)}</div>
+          <div><b>iGOT Registered:</b> ${dashIfEmpty(req.igotRegistered)}</div>
+          <div><b>iGOT Reason:</b> ${dashIfEmpty(req.igotReason)}</div>
+        </div>
+
+        <div class="row-flex" style="border-top:1px solid #e2e8f0; padding-top:10px;">
+          <button type="button" class="btn-ok" onclick="decideReq('${req.requestId}', 'Accept', '${scope}')">Verify (Accept) करें</button>
+          <button type="button" class="btn-err" onclick="decideReq('${req.requestId}', 'Reject', '${scope}')">Reject करें</button>
+        </div>
+      `;
+      panel.classList.remove('hidden');
+    }
+
+    function renderPendingRowsHtml(pendingList, scope) {
+      if (!pendingList || pendingList.length === 0) {
+        return '<tr><td colspan="7" style="text-align:center;color:var(--muted);">कोई लंबित रिक्वेस्ट नहीं है।</td></tr>';
+      }
+      return pendingList.map(r => `
+        <tr>
+          <td><b>${dashIfEmpty(r.uniqueCode)}</b></td>
+          <td>${dashIfEmpty(r.employeeName)}</td>
+          <td>${dashIfEmpty(r.rank)}</td>
+          <td>${dashIfEmpty(r.posting)}</td>
+          <td>${dashIfEmpty(r.mobile)}</td>
+          <td>${dashIfEmpty(r.igotRegistered)}</td>
+          <td>
+            <div class="row-flex">
+              <button type="button" class="btn-primary" onclick="inspectPendingRequest('${r.requestId}', '${scope}')">जानकारी देखें</button>
+              <button type="button" class="btn-ok" onclick="decideReq('${r.requestId}', 'Accept', '${scope}')">Verify (Accept)</button>
+              <button type="button" class="btn-err" onclick="decideReq('${r.requestId}', 'Reject', '${scope}')">Reject</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function loadMasterAndAdminData() {
+      google.script.run.withSuccessHandler(res => {
+        if (!res.ok) return;
+        MASTER_DATA = res;
+
+        const adminPendingBody = document.querySelector('#adminPendingReqTable tbody');
+        if (adminPendingBody) {
+          adminPendingBody.innerHTML = renderPendingRowsHtml(res.pendingRequests || [], 'admin');
+        }
+
+        const adminBody = document.querySelector('#adminIgotTable tbody');
+        adminBody.innerHTML = (res.allEmployees || []).map(e => `
+          <tr>
+            <td>${dashIfEmpty(e.uniqueCode)}</td>
+            <td>${dashIfEmpty(e.employeeName)}</td>
+            <td>${dashIfEmpty(e.posting)}</td>
+            <td>${dashIfEmpty(e.igotRegistered)}</td>
+            <td>${e.ordinaryCourses}</td>
+            <td>${e.aiCourses}</td>
+            <td><b>${e.totalCourses}</b></td>
+            <td><span class="badge-count">${e.sentDocsCount || 0}</span></td>
+            <td>${dashIfEmpty(e.lastSentDate)}</td>
+          </tr>
+        `).join('');
+
+        const adminSentBody = document.querySelector('#adminSentDocsTable tbody');
+        const docs = res.dispatchedDocuments || [];
+        adminSentBody.innerHTML = docs.length === 0
+          ? '<tr><td colspan="7" style="text-align:center;color:var(--muted);">अभी कोई दस्तावेज़ नहीं भेजा गया है।</td></tr>'
+          : docs.map(d => {
+              const link = resolveImageSrc(d.fileUrl);
+              return `
+                <tr>
+                  <td>${dashIfEmpty(d.sentAt)}</td>
+                  <td><b>${dashIfEmpty(d.toCode)}</b></td>
+                  <td>${dashIfEmpty(d.toName)}</td>
+                  <td>${dashIfEmpty(d.toPosting)}</td>
+                  <td>${dashIfEmpty(d.subject)}</td>
+                  <td>${dashIfEmpty(d.remarks)}</td>
+                  <td>${link ? `<a href="${link}" target="_blank">खोलें ↗</a>` : '-'}</td>
+                </tr>
+              `;
+            }).join('');
+
+        if (CURRENT_USER.role === 'Master') {
+          renderMasterView(res);
+        }
+      }).getMasterDashboardData();
+    }
+
+    function renderRoleDirectoryTable(employees) {
+      const tbody = document.querySelector('#roleDirectoryTable tbody');
+      if (!tbody) return;
+      if (!employees || employees.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">कोई कर्मचारी रिकॉर्ड उपलब्ध नहीं है।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = employees.map(e => {
+        const isAdmin = String(e.role) === 'Admin';
+        const nextRole = isAdmin ? 'Employee' : 'Admin';
+        const btnText = isAdmin ? 'Employee बनाएं' : 'Admin बनाएं';
+        const btnCls = isAdmin ? 'btn-ghost' : 'btn-ok';
+        return `
+          <tr>
+            <td><b>${dashIfEmpty(e.uniqueCode)}</b></td>
+            <td>${dashIfEmpty(e.employeeName)}</td>
+            <td>${dashIfEmpty(e.rank)}</td>
+            <td>${dashIfEmpty(e.posting)}</td>
+            <td><span class="badge-count">${dashIfEmpty(e.role)}</span></td>
+            <td>
+              <button type="button" class="${btnCls}" onclick="quickSetRole('${e.uniqueCode}', '${nextRole}')">${btnText}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function assignEmployeeRole() {
+      const code = (document.getElementById('roleAssignCodeInput').value || '').trim().toUpperCase();
+      const role = document.getElementById('roleAssignSelect').value;
       if (!code) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = "कृपया पहले अपना यूनिक कोड डालें।";
+        showToast('कृपया कर्मचारी का Unique Code डालें।');
+        return;
+      }
+      quickSetRole(code, role);
+    }
+
+    function quickSetRole(code, role) {
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok) {
+          document.getElementById('roleAssignCodeInput').value = '';
+          loadMasterAndAdminData();
+        }
+      }).masterSetEmployeeRole(code, role);
+    }
+
+    function renderMasterSentDocs() {
+      if (!MASTER_DATA) return;
+      const q = (document.getElementById('masterDocFilter').value || '').trim().toUpperCase();
+      const docs = (MASTER_DATA.dispatchedDocuments || []).filter(d => {
+        if (!q) return true;
+        return [d.toCode, d.toName, d.subject, d.remarks, d.sentAt, d.toPosting].join(' ').toUpperCase().includes(q);
+      });
+      const tbody = document.querySelector('#masterSentDocsTable tbody');
+      tbody.innerHTML = docs.length === 0
+        ? '<tr><td colspan="8" style="text-align:center;color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</td></tr>'
+        : docs.map(d => {
+            const link = resolveImageSrc(d.fileUrl);
+            return `
+              <tr>
+                <td>${dashIfEmpty(d.sentAt)}</td>
+                <td><b>${dashIfEmpty(d.toCode)}</b></td>
+                <td>${dashIfEmpty(d.toName)}</td>
+                <td>${dashIfEmpty(d.toRank)}</td>
+                <td>${dashIfEmpty(d.toPosting)}</td>
+                <td>${dashIfEmpty(d.subject)}</td>
+                <td>${dashIfEmpty(d.remarks)}</td>
+                <td>${link ? `<a href="${link}" target="_blank">खोलें ↗</a>` : '-'}</td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    function renderMasterView(data) {
+      const s = data.stats;
+      document.getElementById('masterStatsGrid').innerHTML = `
+        <div class="stat-box" onclick="switchMasterSubTab('mSubSummary', document.querySelectorAll('#masterSubTabs .sub-tab-btn')[4])"><div class="stat-num">${s.totalEmployees}</div><div class="stat-lbl">कुल कर्मचारी</div></div>
+        <div class="stat-box" onclick="switchMasterSubTab('mSubReg', document.querySelectorAll('#masterSubTabs .sub-tab-btn')[2])"><div class="stat-num" style="color:var(--ok);">${s.registeredCount}</div><div class="stat-lbl">iGOT पंजीकृत</div></div>
+        <div class="stat-box" onclick="switchMasterSubTab('mSubUnreg', document.querySelectorAll('#masterSubTabs .sub-tab-btn')[3])"><div class="stat-num" style="color:var(--err);">${s.unregisteredCount}</div><div class="stat-lbl">iGOT अपंजीकृत</div></div>
+        <div class="stat-box" onclick="switchMasterSubTab('mSubPending', document.querySelectorAll('#masterSubTabs .sub-tab-btn')[0])"><div class="stat-num" style="color:var(--accent);">${s.pendingCount}</div><div class="stat-lbl">लंबित रिक्वेस्ट</div></div>
+        <div class="stat-box" onclick="switchMasterSubTab('mSubSentDocs', document.querySelectorAll('#masterSubTabs .sub-tab-btn')[5])"><div class="stat-num" style="color:var(--navy-2);">${s.dispatchedCount || 0}</div><div class="stat-lbl">भेजे गए दस्तावेज़</div></div>
+      `;
+
+      const pBody = document.querySelector('#pendingReqTable tbody');
+      pBody.innerHTML = renderPendingRowsHtml(data.pendingRequests || [], 'master');
+
+      renderRoleDirectoryTable(data.allEmployees || []);
+
+      document.querySelector('#regListTable tbody').innerHTML = (data.registeredList || []).map(e => `
+        <tr><td>${dashIfEmpty(e.uniqueCode)}</td><td>${dashIfEmpty(e.employeeName)}</td><td>${dashIfEmpty(e.rank)}</td><td>${dashIfEmpty(e.posting)}</td><td>${e.ordinaryCourses}</td><td>${e.aiCourses}</td><td><b>${e.totalCourses}</b></td></tr>
+      `).join('');
+
+      document.querySelector('#unregListTable tbody').innerHTML = (data.unregisteredList || []).map(e => `
+        <tr><td>${dashIfEmpty(e.uniqueCode)}</td><td>${dashIfEmpty(e.employeeName)}</td><td>${dashIfEmpty(e.rank)}</td><td>${dashIfEmpty(e.posting)}</td><td>${dashIfEmpty(e.igotReason)}</td></tr>
+      `).join('');
+
+      document.querySelector('#postingSummaryTable tbody').innerHTML = (data.summaryByPosting || []).map(row => `
+        <tr><td>${dashIfEmpty(row.posting)}</td><td>${row.total}</td><td>${row.registered}</td><td>${row.unregistered}</td></tr>
+      `).join('');
+
+      renderMasterSentDocs();
+    }
+
+    function runDedicatedSearch() {
+      const q = document.getElementById('dedicatedSearchInput').value.trim();
+      const out = document.getElementById('dedicatedSearchResults');
+      if (!q) {
+        out.innerHTML = '<span style="color:var(--err);">कृपया नाम, Unique Code, मोबाइल या बैच नंबर दर्ज करें।</span>';
+        return;
+      }
+      out.innerHTML = 'खोजा जा रहा है...';
+
+      google.script.run.withSuccessHandler(res => {
+        if (!res || !res.ok) {
+          out.innerHTML = `<span style="color:var(--err);">${(res && res.message) || 'खोज में त्रुटि आई।'}</span>`;
+          return;
+        }
+        if (!res.results || res.results.length === 0) {
+          out.innerHTML = '<div class="doc-card">इस खोज से कोई कर्मचारी नहीं मिला।</div>';
+          return;
+        }
+
+        out.innerHTML = res.results.map(emp => {
+          const photoHtml = renderPhotoElement(emp.photoUrl, 'No Photo', 88);
+          const certsHtml = (emp.certificates && emp.certificates.length > 0)
+            ? emp.certificates.map((c, idx) => {
+                const cLink = resolveImageSrc(c.url);
+                return `<div class="doc-card">${idx + 1}. <b>${dashIfEmpty(c.courseName)}</b> — ${cLink ? `<a href="${cLink}" target="_blank">सर्टिफिकेट खोलें ↗</a>` : '-'} <span style="color:var(--muted);">[${dashIfEmpty(c.uploadedAt)}]</span></div>`;
+              }).join('')
+            : '<span style="color:var(--muted);">कोई सर्टिफिकेट अपलोड नहीं है।</span>';
+
+          const docsHtml = (emp.documents && emp.documents.length > 0)
+            ? emp.documents.map((d, idx) => {
+                const dLink = resolveImageSrc(d.fileUrl);
+                return `<div class="doc-card">${idx + 1}. <b>${dashIfEmpty(d.subject)}</b> — दिनांक: ${dashIfEmpty(d.sentAt)} | To: ${dashIfEmpty(d.toCode)} | ${dLink ? `<a href="${dLink}" target="_blank">दस्तावेज़ खोलें ↗</a>` : '-'}<div style="color:var(--muted); font-size:.8rem;">रिमार्क: ${dashIfEmpty(d.remarks)}</div></div>`;
+              }).join('')
+            : '<span style="color:var(--muted);">इस कर्मचारी को अभी कोई दस्तावेज़ नहीं भेजा गया है।</span>';
+
+          return `
+            <div class="classic-panel" style="margin-bottom:14px;">
+              <div class="row-flex" style="margin-bottom:12px;">
+                ${photoHtml}
+                <div>
+                  <div style="font-size:1.1rem; font-weight:700; color:var(--navy);">${dashIfEmpty(emp.employeeName)}</div>
+                  <div style="font-size:.86rem; color:var(--muted);">
+                    <b>ID:</b> ${dashIfEmpty(emp.uniqueCode)} | <b>Rank:</b> ${dashIfEmpty(emp.rank)} | <b>Posting:</b> ${dashIfEmpty(emp.posting)} | <b>Mobile:</b> ${dashIfEmpty(emp.mobile)}
+                  </div>
+                </div>
+              </div>
+              <div class="grid" style="font-size:.85rem; margin-bottom:12px;">
+                <div><b>Batch / Badge:</b> ${dashIfEmpty(emp.batchNumber)}</div>
+                <div><b>Unit:</b> ${dashIfEmpty(emp.unit)}</div>
+                <div><b>Grade Pay:</b> ${dashIfEmpty(emp.gradePay)}</div>
+                <div><b>Blood Group:</b> ${dashIfEmpty(emp.bloodGroup)}</div>
+                <div><b>Father's Name:</b> ${dashIfEmpty(emp.fatherName)}</div>
+                <div><b>Mother's Name:</b> ${dashIfEmpty(emp.motherName)}</div>
+                <div><b>Relative:</b> ${dashIfEmpty(emp.relativeRelation)} - ${dashIfEmpty(emp.relativeName)}</div>
+                <div><b>DOB:</b> ${dashIfEmpty(emp.dob)}</div>
+                <div><b>DOJ:</b> ${dashIfEmpty(emp.doj)}</div>
+                <div><b>Deployment Date:</b> ${dashIfEmpty(emp.deploymentDate)}</div>
+                <div><b>Camp Date:</b> ${dashIfEmpty(emp.campDate)}</div>
+                <div><b>Email:</b> ${dashIfEmpty(emp.email)}</div>
+                <div><b>Aadhaar:</b> ${dashIfEmpty(emp.aadhaar)}</div>
+                <div><b>PAN:</b> ${dashIfEmpty(emp.pan)}</div>
+                <div><b>Bank Account:</b> ${dashIfEmpty(emp.bankAccount)}</div>
+                <div><b>IFSC:</b> ${dashIfEmpty(emp.ifsc)}</div>
+                <div><b>Current Address:</b> ${dashIfEmpty(emp.currentAddress)}</div>
+                <div><b>Permanent Address:</b> ${dashIfEmpty(emp.permanentAddress)}</div>
+                <div><b>iGOT Status:</b> ${dashIfEmpty(emp.igotRegistered)} (${dashIfEmpty(emp.igotReason)})</div>
+                <div><b>Courses:</b> Ordinary: ${emp.ordinaryCourses}, AI: ${emp.aiCourses}, Total: <b>${emp.totalCourses}</b></div>
+                <div><b>iGOT Remarks:</b> ${dashIfEmpty(emp.igotRemarks)}</div>
+                <div><b>Verified By:</b> ${dashIfEmpty(emp.verifiedBy)} (${dashIfEmpty(emp.verifiedAt)})</div>
+              </div>
+              <div style="margin-top:8px;">
+                <h4 style="margin:6px 0; color:var(--navy);">iGOT सर्टिफिकेट (${(emp.certificates || []).length})</h4>
+                ${certsHtml}
+              </div>
+              <div style="margin-top:10px;">
+                <h4 style="margin:6px 0; color:var(--navy);">भेजे गए दस्तावेज़ (${(emp.documents || []).length})</h4>
+                ${docsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }).searchEmployeeFullDetails(q);
+    }
+
+    function decideReq(requestId, decision, scope) {
+      const s = scope || 'master';
+      const verifierCode = CURRENT_USER ? CURRENT_USER.uniqueCode : 'MASTER/ADMIN';
+
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok && res.accepted) {
+          ACTIVE_VERIFY_REQUEST_ID = res.requestId;
+          const isAdm = (s === 'admin');
+          const box = document.getElementById(isAdm ? 'adminVerifyPassBox' : 'masterVerifyPassBox');
+          const lbl = document.getElementById(isAdm ? 'adminVerifyTargetLabel' : 'masterVerifyTargetLabel');
+          const inp = document.getElementById(isAdm ? 'adminNewPassInput' : 'masterNewPassInput');
+          const mobInp = document.getElementById(isAdm ? 'adminWaManualMobile' : 'waManualMobile');
+
+          if (lbl) lbl.textContent = (res.employeeName || '') + ' (' + (res.uniqueCode || '') + ')';
+          if (inp) {
+            inp.value = '';
+            inp.focus();
+          }
+          if (mobInp) mobInp.value = res.mobile || '';
+          if (box) box.classList.remove('hidden');
+
+          const previewPanel = document.getElementById(isAdm ? 'adminReqDetailsPanel' : 'masterReqDetailsPanel');
+          if (previewPanel) previewPanel.classList.add('hidden');
+        }
+        loadMasterAndAdminData();
+      }).decideRegistrationRequest(requestId, decision, verifierCode);
+    }
+
+    function submitVerifiedPassword(scope) {
+      const isAdm = (scope === 'admin');
+      const inp = document.getElementById(isAdm ? 'adminNewPassInput' : 'masterNewPassInput');
+      const customPassword = inp ? inp.value.trim() : '';
+
+      if (!ACTIVE_VERIFY_REQUEST_ID) {
+        showToast('पहले किसी रिक्वेस्ट को वेरिफ़ाई करें।');
+        return;
+      }
+      if (!customPassword) {
+        showToast('कृपया नया पासवर्ड दर्ज करें।');
+        if (inp) inp.focus();
         return;
       }
 
-      codeBtn.disabled = true;
-      statusEl.style.color = "#1d4e89";
-      statusEl.textContent = "यूनिक कोड '" + code + "' की जांच की जा रही है...";
+      const verifierCode = CURRENT_USER ? CURRENT_USER.uniqueCode : 'MASTER/ADMIN';
 
-      try {
-        const result = await callAppsScript({
-          action: "checkUniqueCode",
-          uniqueCode: code
-        });
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok && res.accepted && res.whatsapp) {
+          ACTIVE_VERIFY_REQUEST_ID = null;
+          const passBox = document.getElementById(isAdm ? 'adminVerifyPassBox' : 'masterVerifyPassBox');
+          if (passBox) passBox.classList.add('hidden');
+          if (inp) inp.value = '';
 
-        if (result && result.success) {
-          statusEl.style.color = "#15803d";
-          statusEl.textContent = result.message || "यूनिक कोड मान्य है।";
-        } else {
-          statusEl.style.color = "#dc2626";
-          statusEl.textContent = (result && result.message) || "यह यूनिक कोड मान्य या उपलब्ध नहीं है।";
+          const waBox = document.getElementById(isAdm ? 'adminWaWelcomeBox' : 'waWelcomeBox');
+          const waTxt = document.getElementById(isAdm ? 'adminWaMessageText' : 'waMessageText');
+          const waMob = document.getElementById(isAdm ? 'adminWaManualMobile' : 'waManualMobile');
+          if (waBox) waBox.classList.remove('hidden');
+          if (waTxt) waTxt.value = res.whatsapp.text;
+          if (waMob && res.whatsapp.mobile) waMob.value = res.whatsapp.mobile;
         }
-      } catch (error) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = error.message || "सर्वर से संपर्क नहीं हो सका।";
-      } finally {
-        codeBtn.disabled = false;
-      }
+        loadMasterAndAdminData();
+      }).completeRequestVerification(ACTIVE_VERIFY_REQUEST_ID, customPassword, verifierCode);
     }
 
-    // लॉगिन फ़ंक्शन (Google Apps Script के साथ जुड़ा हुआ)
-    async function handleLogin() {
-      const id = document.getElementById('loginId').value.trim();
-      const pwd = document.getElementById('loginPassword').value.trim();
-      const loginBtn = document.getElementById('login-btn');
-      const statusEl = document.getElementById('login-status');
-
-      if (!id || !pwd) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = "कृपया अपनी Unique ID और Password दोनों दर्ज करें।";
-        return;
-      }
-
-      loginBtn.disabled = true;
-      statusEl.style.color = "#1d4e89";
-      statusEl.textContent = "लॉगिन सत्यापित किया जा रहा है...";
-
-      try {
-        const result = await callAppsScript({
-          action: "login",
-          loginId: id,
-          password: pwd
-        });
-
-        if (result && result.success) {
-          statusEl.textContent = "";
-          openDashboard(result.user || { loginId: id });
-        } else {
-          statusEl.style.color = "#dc2626";
-          statusEl.textContent = (result && result.message) || "गलत ID या Password। कृपया पुनः प्रयास करें।";
-        }
-      } catch (error) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = error.message || "Apps Script से लॉगिन जांचने में समस्या आई।";
-      } finally {
-        loginBtn.disabled = false;
-      }
+    function cancelVerifiedPasswordBox(scope) {
+      ACTIVE_VERIFY_REQUEST_ID = null;
+      const isAdm = (scope === 'admin');
+      const passBox = document.getElementById(isAdm ? 'adminVerifyPassBox' : 'masterVerifyPassBox');
+      const inp = document.getElementById(isAdm ? 'adminNewPassInput' : 'masterNewPassInput');
+      if (passBox) passBox.classList.add('hidden');
+      if (inp) inp.value = '';
     }
 
-    function openDashboard(user) {
-      document.getElementById('auth-section').style.display = 'none';
-      document.getElementById('dashboard-section').style.display = 'block';
-      document.getElementById('logout-btn').style.display = 'inline-block';
-
-      const heading = document.getElementById('welcome-heading');
-      const detailsBox = document.getElementById('user-details-box');
-
-      const displayName = user.name || user.fullName || user.loginId || "कर्मचारी";
-      heading.textContent = "स्वागत है, " + displayName + " — DIXIT Police Portal";
-
-      const rows = [];
-      if (user.loginId || user.uniqueCode) rows.push(`<strong>ID / कोड:</strong> ${user.loginId || user.uniqueCode}`);
-      if (user.name || user.fullName) rows.push(`<strong>नाम:</strong> ${user.name || user.fullName}`);
-      if (user.badgeNo) rows.push(`<strong>बैज नंबर:</strong> ${user.badgeNo}`);
-      if (user.posting || user.unit) rows.push(`<strong>पोस्टिंग / यूनिट:</strong> ${user.posting || user.unit}`);
-      if (user.role) rows.push(`<strong>भूमिका:</strong> ${user.role}`);
-
-      if (rows.length > 0) {
-        detailsBox.innerHTML = rows.join("<br>");
-        detailsBox.style.display = "block";
-      } else {
-        detailsBox.style.display = "none";
-      }
-
-      startSlider();
+    function openWhatsAppNow(scope) {
+      const isAdm = (scope === 'admin');
+      const txt = document.getElementById(isAdm ? 'adminWaMessageText' : 'waMessageText').value;
+      const rawMob = document.getElementById(isAdm ? 'adminWaManualMobile' : 'waManualMobile').value.replace(/\D/g, '');
+      const phone = rawMob.length === 10 ? ('91' + rawMob) : (rawMob.length > 10 ? rawMob : '');
+      const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
+      window.open(url, '_blank');
     }
 
-    // लॉगआउट फ़ंक्शन
-    function handleLogout() {
-      document.getElementById('dashboard-section').style.display = 'none';
-      document.getElementById('auth-section').style.display = 'block';
-      document.getElementById('logout-btn').style.display = 'none';
-      document.getElementById('loginPassword').value = "";
-      document.getElementById('login-status').textContent = "";
-      stopSlider();
+    function copyWaMessage(scope) {
+      const isAdm = (scope === 'admin');
+      const txt = document.getElementById(isAdm ? 'adminWaMessageText' : 'waMessageText').value;
+      navigator.clipboard.writeText(txt).then(() => showToast('WhatsApp मैसेज कॉपी हो गया।'));
     }
 
-    // स्लाइडर (हर 5 सेकंड में फ़ोटो बदलना)
-    let currentSlide = 0;
-    const totalSlides = 4;
-    let slideInterval;
-
-    function updateSlider() {
-      document.getElementById('slides').style.transform = `translateX(-${currentSlide * 25}%)`;
-      const dots = document.querySelectorAll('.dot');
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    function toggleCodeLock(isLocked) {
+      const code = document.getElementById('lockCodeInput').value.trim().toUpperCase();
+      const reason = document.getElementById('lockReasonInput').value.trim();
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok) loadMasterAndAdminData();
+      }).masterSetCodeLock(code, isLocked, reason);
     }
 
-    function goToSlide(index) {
-      currentSlide = index;
-      updateSlider();
-      stopSlider();
-      startSlider();
+    function resetUserPassword() {
+      const code = document.getElementById('resetCodeInput').value.trim().toUpperCase();
+      const pass = document.getElementById('resetPassInput').value.trim();
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+      }).masterResetPassword(code, pass);
     }
 
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % totalSlides;
-      updateSlider();
-    }
-
-    function startSlider() {
-      stopSlider();
-      slideInterval = setInterval(nextSlide, 5000);
-    }
-
-    function stopSlider() {
-      if (slideInterval) clearInterval(slideInterval);
-    }
-
-    // फ़ोटो को क्लिक करके बड़ा (Full Screen) देखना
-    function openModal(imgSrc) {
-      document.getElementById('modal-img').src = imgSrc;
-      document.getElementById('image-modal').style.display = 'flex';
-    }
-
-    function closeModal() {
-      document.getElementById('image-modal').style.display = 'none';
+    function deleteUserRecord() {
+      const code = document.getElementById('delCodeInput').value.trim().toUpperCase();
+      if (!code) return showToast('कृपया Unique Code डालें।');
+      google.script.run.withSuccessHandler(res => {
+        showToast(res.message);
+        if (res.ok) loadMasterAndAdminData();
+      }).masterDeleteEmployee(code);
     }
   </script>
-
 </body>
 </html>
