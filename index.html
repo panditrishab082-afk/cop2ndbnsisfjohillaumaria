@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DIXIT Police Portal - Johila Umaria</title>
   
-  <!-- ऐप और ब्राउज़र का लोगो (Favicon & App Icon) -->
+  <!-- ऐप और ब्राउज़र का लोगो -->
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="apple-touch-icon" href="logo.jpeg">
 
@@ -20,103 +20,16 @@
     body {
       background-color: #f0f2f5;
       color: #1f2937;
-    }
-
-    /* लॉगिन पेज स्टाइल */
-    #login-page {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-      background: linear-gradient(135deg, #0b2545 0%, #1d4e89 100%);
-    }
-
-    .login-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      padding: 35px 25px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      text-align: center;
-    }
-
-    .login-logo {
-      width: 110px;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid #1d4e89;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    .login-card h2 {
-      font-size: 20px;
-      color: #0b2545;
-      margin-bottom: 5px;
-    }
-
-    .login-card p {
-      font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 25px;
-    }
-
-    .input-group {
-      text-align: left;
-      margin-bottom: 15px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #374151;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .input-group input:focus {
-      border-color: #1d4e89;
-    }
-
-    .btn-login {
-      width: 100%;
-      padding: 12px;
-      background-color: #0b2545;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .btn-login:hover {
-      background-color: #1d4e89;
-    }
-
-    /* डैशबोर्ड (अंदर का पेज) स्टाइल */
-    #dashboard-page {
-      display: none;
+      flex-direction: column;
       min-height: 100vh;
     }
 
-    .header {
+    /* हेडर (Header) */
+    .top-header {
       background-color: #0b2545;
-      color: white;
-      padding: 12px 20px;
+      color: #ffffff;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -126,48 +39,178 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    .header-left {
+    .header-brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .header-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid white;
+      border: 2px solid #ffffff;
     }
 
-    .header-title {
-      font-size: 16px;
-      font-weight: bold;
+    .header-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: #cbd5e1;
     }
 
     .btn-logout {
-      background: #ef4444;
-      color: white;
+      display: none;
+      background-color: #ef4444;
+      color: #ffffff;
       border: none;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 15px;
+    /* मुख्य हिस्सा (Main Content) */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
     }
 
-    /* कैंप फ़ोटोज़ स्लाइडर */
+    /* लॉगिन और रजिस्ट्रेशन कार्ड */
+    #auth-section {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    .auth-header {
+      text-align: center;
+      padding: 25px 20px 15px;
+    }
+
+    .login-logo {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1d4e89;
+      margin-bottom: 10px;
+    }
+
+    .auth-header h2 {
+      font-size: 20px;
+      color: #0b2545;
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* टैब्स (लॉगिन / नया रजिस्ट्रेशन) */
+    .tab-buttons {
+      display: flex;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: #f9fafb;
+      font-size: 15px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0b2545;
+      border-bottom: 3px solid #0b2545;
+    }
+
+    .form-body {
+      padding: 22px 25px 28px;
+    }
+
+    .info-note {
+      background-color: #eff6ff;
+      border-left: 4px solid #1d4e89;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #1e3a8a;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: #1d4e89;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background-color: #0b2545;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4e89;
+    }
+
+    /* डैशबोर्ड (अंदर का पेज) */
+    #dashboard-section {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+    }
+
     .slider-container {
       position: relative;
       width: 100%;
-      max-width: 900px;
-      height: 240px;
+      height: 250px;
       overflow: hidden;
       border-radius: 14px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.15);
@@ -177,7 +220,7 @@
 
     .slides {
       display: flex;
-      width: 400%; /* 4 फ़ोटोज़ के लिए */
+      width: 400%;
       height: 100%;
       transition: transform 0.6s ease-in-out;
     }
@@ -192,7 +235,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
     .slider-dots {
@@ -217,33 +259,24 @@
       transform: scale(1.2);
     }
 
-    /* सूचना / वेलकम कार्ड */
-    .info-card {
-      background: white;
+    .welcome-card {
+      background: #ffffff;
       padding: 20px;
       border-radius: 12px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       text-align: center;
     }
 
-    .info-card h3 {
+    .welcome-card h3 {
       color: #0b2545;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .info-card p {
-      font-size: 14px;
-      color: #4b5563;
-    }
-
-    /* फ़ोटो को बड़ा (Full Screen) देखने का बॉक्स */
+    /* फ़ोटो को बड़ा देखने का मॉडल */
     #image-modal {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background: rgba(0, 0, 0, 0.92);
       z-index: 1000;
       justify-content: center;
@@ -255,54 +288,119 @@
       max-width: 100%;
       max-height: 90vh;
       border-radius: 8px;
-      box-shadow: 0 0 20px rgba(255,255,255,0.2);
     }
 
     .close-modal {
       position: absolute;
-      top: 20px;
-      right: 25px;
-      color: white;
+      top: 18px;
+      right: 24px;
+      color: #ffffff;
       font-size: 36px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    /* फ़ुटर (Footer) */
+    .portal-footer {
+      background-color: #0b2545;
+      color: #e2e8f0;
+      padding: 28px 20px 18px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .footer-box h4 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #1d4e89;
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+
+    .footer-box p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #1e3a8a;
+      margin-top: 20px;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. लॉगिन पेज -->
-  <div id="login-page">
-    <div class="login-card">
-      <img src="logo.jpeg" alt="Portal Logo" class="login-logo">
-      <h2>DIXIT Police Portal</h2>
-      <p>जोहिला उमरिया - SISF कैंप</p>
-
-      <div class="input-group">
-        <label for="userId">Unique Code / Employee ID</label>
-        <input type="text" id="userId" placeholder="अपनी आईडी दर्ज करें">
+  <!-- हेडर -->
+  <header class="top-header">
+    <div class="header-brand">
+      <img src="logo.jpeg" alt="SISF Logo" class="header-logo">
+      <div class="header-title">
+        <h1>DIXIT Police Portal</h1>
+        <p>जोहिला, उमरिया (म.प्र.)</p>
       </div>
-      <div class="input-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="पासवर्ड दर्ज करें">
-      </div>
-
-      <button class="btn-login" onclick="handleLogin()">लॉगिन करें</button>
     </div>
-  </div>
+    <button id="logout-btn" class="btn-logout" onclick="handleLogout()">लॉगआउट</button>
+  </header>
 
-  <!-- 2. अंदर का डैशबोर्ड पेज (लॉगिन के बाद) -->
-  <div id="dashboard-page">
-    <div class="header">
-      <div class="header-left">
-        <img src="logo.jpeg" alt="Logo" class="header-logo">
-        <div class="header-title">DIXIT Police Portal</div>
+  <!-- मुख्य कंटेंट -->
+  <main class="main-content">
+
+    <!-- 1. लॉगिन और नया रजिस्ट्रेशन सेक्शन -->
+    <div id="auth-section">
+      <div class="auth-header">
+        <img src="logo.jpeg" alt="Portal Logo" class="login-logo">
+        <h2>कर्मचारी पोर्टल</h2>
+        <p>DIXIT Police Portal Johila Umaria</p>
       </div>
-      <button class="btn-logout" onclick="handleLogout()">लॉगआउट</button>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">लॉगिन (Login)</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">नया रजिस्ट्रेशन</button>
+      </div>
+
+      <!-- लॉगिन फ़ॉर्म -->
+      <div class="form-body" id="login-form">
+        <div class="input-group">
+          <label for="loginId">Unique Code / Employee ID</label>
+          <input type="text" id="loginId" placeholder="अपना यूनिक कोड डालें">
+        </div>
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="अपना पासवर्ड डालें">
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">लॉगिन करें</button>
+      </div>
+
+      <!-- नया रजिस्ट्रेशन फ़ॉर्म -->
+      <div class="form-body" id="register-form" style="display: none;">
+        <div class="info-note">
+          पहले अपना यूनिक कोड डालें। नया कोड उपलब्ध होने पर ही रजिस्ट्रेशन फॉर्म खुलेगा। जानकारी सत्यापित और वेरीफाई होने के बाद आपको लॉगिन आईडी और पासवर्ड व्हाट्सएप पर मिलेगा।
+        </div>
+        <div class="input-group">
+          <label for="uniqueCode">यूनिक कोड डालें</label>
+          <input type="text" id="uniqueCode" placeholder="यहाँ अपना यूनिक कोड लिखें">
+        </div>
+        <button class="btn-primary" onclick="checkUniqueCode()">कोड जांचें व फॉर्म खोलें</button>
+      </div>
     </div>
 
-    <div class="container">
-      <!-- अपने आप 5 सेकंड में बदलने वाली कैंप फ़ोटोज़ -->
+    <!-- 2. अंदर का डैशबोर्ड (लॉगिन के बाद) -->
+    <div id="dashboard-section">
+      <!-- 5 सेकंड में अपने आप बदलने वाली कैंप फ़ोटोज़ -->
       <div class="slider-container">
         <div class="slides" id="slides">
           <div class="slide" onclick="openModal('camp1.jpeg')"><img src="camp1.jpeg" alt="Camp Photo 1"></div>
@@ -310,7 +408,7 @@
           <div class="slide" onclick="openModal('camp3.jpeg')"><img src="camp3.jpeg" alt="Camp Photo 3"></div>
           <div class="slide" onclick="openModal('camp4.jpeg')"><img src="camp4.jpeg" alt="Camp Photo 4"></div>
         </div>
-        <div class="slider-dots" id="dots">
+        <div class="slider-dots">
           <span class="dot active" onclick="goToSlide(0)"></span>
           <span class="dot" onclick="goToSlide(1)"></span>
           <span class="dot" onclick="goToSlide(2)"></span>
@@ -318,62 +416,120 @@
         </div>
       </div>
 
-      <div class="info-card">
-        <h3>स्वागत है!</h3>
-        <p>ऊपर दिख रही कैंप की फ़ोटोज़ हर 5 सेकंड में अपने आप बदलती हैं। किसी भी फ़ोटो को बड़ा करके देखने के लिए उस पर क्लिक करें।</p>
+      <div class="welcome-card">
+        <h3>DIXIT Police Portal में आपका स्वागत है</h3>
+        <p style="font-size: 14px; color: #4b5563;">ऊपर दिख रही कैंप की फ़ोटोज़ हर 5 सेकंड में अपने आप बदलती हैं। किसी भी फ़ोटो को बड़ा करके देखने के लिए उस पर क्लिक करें।</p>
       </div>
     </div>
-  </div>
 
-  <!-- 3. फ़ोटो बड़ी करके देखने का मॉडल -->
+  </main>
+
+  <!-- फ़ोटो फुल स्क्रीन मॉडल -->
   <div id="image-modal" onclick="closeModal()">
     <span class="close-modal">&times;</span>
-    <img id="modal-img" src="" alt="Full View">
+    <img id="modal-img" src="" alt="Camp Full View">
   </div>
 
+  <!-- फ़ुटर -->
+  <footer class="portal-footer">
+    <div class="footer-grid">
+      <div class="footer-box">
+        <h4>About Us</h4>
+        <p><strong>DIXIT Police Portal Johila Umaria</strong></p>
+        <p>कर्मचारी रिकॉर्ड प्रबंधन, वेरिफिकेशन, डॉक्यूमेंट डिस्पैच और iGOT कर्मयोगी प्रशिक्षण ट्रैकिंग के लिए एक एकीकृत डिजिटल पोर्टल।</p>
+      </div>
+
+      <div class="footer-box">
+        <h4>Contact Us</h4>
+        <p><strong>प्रशासक:</strong> ऋषभ दीक्षित (Rishabh Dixit)</p>
+        <p><strong>फ़ोन नंबर:</strong> 7611172735</p>
+        <p><strong>ईमेल:</strong> panditrishab082@gmail.com</p>
+      </div>
+
+      <div class="footer-box">
+        <h4>Location &amp; Portal Info</h4>
+        <p><strong>स्थान:</strong> जोहिला, उमरिया, मध्य प्रदेश</p>
+        <p><strong>नोट:</strong> नया पंजीकरण जानकारी सत्यापित और वेरीफाई होने के बाद ही सक्रिय होता है।</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2027 DIXIT Police Portal Johila Umaria. All rights reserved.
+    </div>
+  </footer>
+
   <script>
+    // टैब स्विच (लॉगिन / नया रजिस्ट्रेशन)
+    function switchTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+
+      if (tab === 'login') {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+      } else {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+      }
+    }
+
+    // यूनिक कोड जांच (Apps Script के साथ जुड़ने के लिए तैयार)
+    function checkUniqueCode() {
+      const code = document.getElementById('uniqueCode').value.trim();
+      if (!code) {
+        alert("कृपया पहले अपना यूनिक कोड डालें।");
+        return;
+      }
+      // यहाँ Google Apps Script फ़ंक्शन को कॉल किया जा सकता है
+      alert("यूनिक कोड '" + code + "' की जांच की जा रही है।");
+    }
+
     // लॉगिन फ़ंक्शन
     function handleLogin() {
-      const uid = document.getElementById('userId').value.trim();
-      const pwd = document.getElementById('password').value.trim();
+      const id = document.getElementById('loginId').value.trim();
+      const pwd = document.getElementById('loginPassword').value.trim();
 
-      if (uid === "" || pwd === "") {
-        alert("कृपया अपनी Unique ID और Password दोनों डालें।");
+      if (!id || !pwd) {
+        alert("कृपया अपनी Unique ID और Password दोनों दर्ज करें।");
         return;
       }
 
-      // लॉगिन के बाद डैशबोर्ड दिखाएँ
-      document.getElementById('login-page').style.display = 'none';
-      document.getElementById('dashboard-page').style.display = 'block';
+      document.getElementById('auth-section').style.display = 'none';
+      document.getElementById('dashboard-section').style.display = 'block';
+      document.getElementById('logout-btn').style.display = 'inline-block';
       startSlider();
     }
 
     // लॉगआउट फ़ंक्शन
     function handleLogout() {
-      document.getElementById('dashboard-page').style.display = 'none';
-      document.getElementById('login-page').style.display = 'flex';
+      document.getElementById('dashboard-section').style.display = 'none';
+      document.getElementById('auth-section').style.display = 'block';
+      document.getElementById('logout-btn').style.display = 'none';
       stopSlider();
     }
 
-    // स्लाइडर कंट्रोल (हर 5 सेकंड में बदलाव)
+    // स्लाइडर (हर 5 सेकंड में फ़ोटो बदलना)
     let currentSlide = 0;
     const totalSlides = 4;
     let slideInterval;
 
     function updateSlider() {
-      const slides = document.getElementById('slides');
-      slides.style.transform = `translateX(-${currentSlide * 25}%)`;
-
+      document.getElementById('slides').style.transform = `translateX(-${currentSlide * 25}%)`;
       const dots = document.querySelectorAll('.dot');
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentSlide);
-      });
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
     }
 
     function goToSlide(index) {
       currentSlide = index;
       updateSlider();
-      resetSliderTimer();
+      stopSlider();
+      startSlider();
     }
 
     function nextSlide() {
@@ -383,19 +539,14 @@
 
     function startSlider() {
       stopSlider();
-      slideInterval = setInterval(nextSlide, 5000); // 5000ms = 5 सेकंड
+      slideInterval = setInterval(nextSlide, 5000);
     }
 
     function stopSlider() {
       if (slideInterval) clearInterval(slideInterval);
     }
 
-    function resetSliderTimer() {
-      stopSlider();
-      startSlider();
-    }
-
-    // फ़ोटो को क्लिक करके बड़ा (Full Screen) देखने का फ़ंक्शन
+    // फ़ोटो को क्लिक करके बड़ा (Full Screen) देखना
     function openModal(imgSrc) {
       document.getElementById('modal-img').src = imgSrc;
       document.getElementById('image-modal').style.display = 'flex';
