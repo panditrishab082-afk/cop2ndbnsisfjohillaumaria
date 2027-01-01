@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DIXIT Police Portal - Johila Umaria</title>
-  
+
   <!-- ऐप और ब्राउज़र का लोगो -->
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="apple-touch-icon" href="logo.jpeg">
@@ -200,6 +200,20 @@
       background-color: #1d4e89;
     }
 
+    .btn-primary:disabled {
+      background-color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+      color: #1d4e89;
+      font-weight: 500;
+    }
+
     /* डैशबोर्ड (अंदर का पेज) */
     #dashboard-section {
       display: none;
@@ -278,6 +292,18 @@
     .welcome-card h3 {
       color: #0b2545;
       margin-bottom: 6px;
+    }
+
+    .user-details-box {
+      margin-top: 14px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.7;
+      display: none;
     }
 
     /* फ़ोटो को बड़ा देखने का मॉडल */
@@ -390,7 +416,8 @@
           <label for="loginPassword">Password</label>
           <input type="password" id="loginPassword" placeholder="अपना पासवर्ड डालें">
         </div>
-        <button class="btn-primary" onclick="handleLogin()">लॉगिन करें</button>
+        <button class="btn-primary" id="login-btn" onclick="handleLogin()">लॉगिन करें</button>
+        <div class="status-msg" id="login-status"></div>
       </div>
 
       <!-- नया रजिस्ट्रेशन फ़ॉर्म -->
@@ -402,7 +429,8 @@
           <label for="uniqueCode">यूनिक कोड डालें</label>
           <input type="text" id="uniqueCode" placeholder="यहाँ अपना यूनिक कोड लिखें">
         </div>
-        <button class="btn-primary" onclick="checkUniqueCode()">कोड जांचें व फॉर्म खोलें</button>
+        <button class="btn-primary" id="code-btn" onclick="checkUniqueCode()">कोड जांचें व फॉर्म खोलें</button>
+        <div class="status-msg" id="code-status"></div>
       </div>
     </div>
 
@@ -425,8 +453,9 @@
       </div>
 
       <div class="welcome-card">
-        <h3>DIXIT Police Portal में आपका स्वागत है</h3>
+        <h3 id="welcome-heading">DIXIT Police Portal में आपका स्वागत है</h3>
         <p style="font-size: 14px; color: #4b5563;">ऊपर दिख रही कैंप की फ़ोटोज़ हर 5 सेकंड में अपने आप बदलती हैं। किसी भी फ़ोटो को बड़ा करके देखने के लिए उस पर क्लिक करें।</p>
+        <div class="user-details-box" id="user-details-box"></div>
       </div>
     </div>
 
@@ -467,12 +496,68 @@
   </footer>
 
   <script>
+    // Google Apps Script Web App URL (/exec)
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAJVT4mvtOGbiifQazNCAC68Buy5gdR9hyqDzgOh50jyy1pH5I7NpYRjqnRQbFMNXdqw/exec";
+
+    // Apps Script को POST (और CORS ब्लॉक होने पर JSONP fallback) से कॉल करने का हेल्पर
+    async function callAppsScript(payload) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        return JSON.parse(text);
+      } catch (err) {
+        return await callAppsScriptJsonp(payload);
+      }
+    }
+
+    function callAppsScriptJsonp(paramsObj) {
+      return new Promise((resolve, reject) => {
+        const callbackName = "portalCallback_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        const query = new URLSearchParams({
+          ...paramsObj,
+          callback: callbackName
+        }).toString();
+
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error("Apps Script से जवाब आने में समय लग रहा है।"));
+        }, 15000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = function (data) {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = function () {
+          cleanup();
+          reject(new Error("Apps Script कनेक्शन विफल रहा।"));
+        };
+
+        script.src = APPS_SCRIPT_URL + "?" + query;
+        document.body.appendChild(script);
+      });
+    }
+
     // टैब स्विच (लॉगिन / नया रजिस्ट्रेशन)
     function switchTab(tab) {
       const loginForm = document.getElementById('login-form');
       const registerForm = document.getElementById('register-form');
       const tabLogin = document.getElementById('tab-login');
       const tabRegister = document.getElementById('tab-register');
+
+      document.getElementById('login-status').textContent = "";
+      document.getElementById('code-status').textContent = "";
 
       if (tab === 'login') {
         loginForm.style.display = 'block';
@@ -487,30 +572,108 @@
       }
     }
 
-    // यूनिक कोड जांच (Apps Script के साथ जुड़ने के लिए तैयार)
-    function checkUniqueCode() {
-      const code = document.getElementById('uniqueCode').value.trim();
+    // यूनिक कोड जांच (Google Apps Script के साथ जुड़ा हुआ)
+    async function checkUniqueCode() {
+      const codeInput = document.getElementById('uniqueCode');
+      const codeBtn = document.getElementById('code-btn');
+      const statusEl = document.getElementById('code-status');
+      const code = codeInput.value.trim().toUpperCase();
+
       if (!code) {
-        alert("कृपया पहले अपना यूनिक कोड डालें।");
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "कृपया पहले अपना यूनिक कोड डालें।";
         return;
       }
-      // यहाँ Google Apps Script फ़ंक्शन को कॉल किया जा सकता है
-      alert("यूनिक कोड '" + code + "' की जांच की जा रही है।");
+
+      codeBtn.disabled = true;
+      statusEl.style.color = "#1d4e89";
+      statusEl.textContent = "यूनिक कोड '" + code + "' की जांच की जा रही है...";
+
+      try {
+        const result = await callAppsScript({
+          action: "checkUniqueCode",
+          uniqueCode: code
+        });
+
+        if (result && result.success) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = result.message || "यूनिक कोड मान्य है।";
+        } else {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = (result && result.message) || "यह यूनिक कोड मान्य या उपलब्ध नहीं है।";
+        }
+      } catch (error) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = error.message || "सर्वर से संपर्क नहीं हो सका।";
+      } finally {
+        codeBtn.disabled = false;
+      }
     }
 
-    // लॉगिन फ़ंक्शन
-    function handleLogin() {
+    // लॉगिन फ़ंक्शन (Google Apps Script के साथ जुड़ा हुआ)
+    async function handleLogin() {
       const id = document.getElementById('loginId').value.trim();
       const pwd = document.getElementById('loginPassword').value.trim();
+      const loginBtn = document.getElementById('login-btn');
+      const statusEl = document.getElementById('login-status');
 
       if (!id || !pwd) {
-        alert("कृपया अपनी Unique ID और Password दोनों दर्ज करें।");
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "कृपया अपनी Unique ID और Password दोनों दर्ज करें।";
         return;
       }
 
+      loginBtn.disabled = true;
+      statusEl.style.color = "#1d4e89";
+      statusEl.textContent = "लॉगिन सत्यापित किया जा रहा है...";
+
+      try {
+        const result = await callAppsScript({
+          action: "login",
+          loginId: id,
+          password: pwd
+        });
+
+        if (result && result.success) {
+          statusEl.textContent = "";
+          openDashboard(result.user || { loginId: id });
+        } else {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = (result && result.message) || "गलत ID या Password। कृपया पुनः प्रयास करें।";
+        }
+      } catch (error) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = error.message || "Apps Script से लॉगिन जांचने में समस्या आई।";
+      } finally {
+        loginBtn.disabled = false;
+      }
+    }
+
+    function openDashboard(user) {
       document.getElementById('auth-section').style.display = 'none';
       document.getElementById('dashboard-section').style.display = 'block';
       document.getElementById('logout-btn').style.display = 'inline-block';
+
+      const heading = document.getElementById('welcome-heading');
+      const detailsBox = document.getElementById('user-details-box');
+
+      const displayName = user.name || user.fullName || user.loginId || "कर्मचारी";
+      heading.textContent = "स्वागत है, " + displayName + " — DIXIT Police Portal";
+
+      const rows = [];
+      if (user.loginId || user.uniqueCode) rows.push(`<strong>ID / कोड:</strong> ${user.loginId || user.uniqueCode}`);
+      if (user.name || user.fullName) rows.push(`<strong>नाम:</strong> ${user.name || user.fullName}`);
+      if (user.badgeNo) rows.push(`<strong>बैज नंबर:</strong> ${user.badgeNo}`);
+      if (user.posting || user.unit) rows.push(`<strong>पोस्टिंग / यूनिट:</strong> ${user.posting || user.unit}`);
+      if (user.role) rows.push(`<strong>भूमिका:</strong> ${user.role}`);
+
+      if (rows.length > 0) {
+        detailsBox.innerHTML = rows.join("<br>");
+        detailsBox.style.display = "block";
+      } else {
+        detailsBox.style.display = "none";
+      }
+
       startSlider();
     }
 
@@ -519,6 +682,8 @@
       document.getElementById('dashboard-section').style.display = 'none';
       document.getElementById('auth-section').style.display = 'block';
       document.getElementById('logout-btn').style.display = 'none';
+      document.getElementById('loginPassword').value = "";
+      document.getElementById('login-status').textContent = "";
       stopSlider();
     }
 
